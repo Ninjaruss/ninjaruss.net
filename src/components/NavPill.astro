@@ -36,6 +36,7 @@ const currentSection = [
   { label: 'Projects', match: ['/showcase'] },
   { label: 'Guestbook', match: ['/traces'] },
   { label: 'Japanese journal', match: ['/japanese-journal'] },
+  { label: 'Japanese intro', match: ['/ja'] },
 ].find(section => section.match.some(path => path !== '/' && (currentPath === path || currentPath.startsWith(`${path}/`))))?.label ?? 'Explore';
 
 const isActive = (section: NavSection) =>
@@ -45,7 +46,7 @@ const isActive = (section: NavSection) =>
 ---
 
 {!isHome && (
-  <nav class="nav-bar" aria-label="Site sections">
+  <nav class="nav-bar" aria-label="Site sections" lang="en">
     <div class="nav-bar__shadow nav-bar__desktop">
       <div class="nav-bar__inner">
         {SECTIONS.map(section => (

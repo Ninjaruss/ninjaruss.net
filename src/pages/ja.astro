@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NavPill from '../components/NavPill.astro';
 
 /* The one Japanese page on the site. Deliberately not part of a locale
-   routing scheme and deliberately without NavPill: that menu's labels are
-   English, and English chrome across the one page
-   written for Japanese readers works against the point. This page's own
-   links are its navigation.
+   routing scheme. The shared menu links to the site's English pages.
 
    Copy is hand-written and reviewed, not machine-translated at build time —
    see docs/superpowers/specs/2026-11-16-japanese-intro-page-design.md for
@@ -24,6 +22,7 @@ const makes = [
   displayTitle="ニンジャラス — 自己紹介"
   description="ニンジャラスの自己紹介。福岡で日本語を勉強しながら、ビジュアルノベルや動画、文章を作っています。"
 >
+  <NavPill />
   <div class="ja">
     <header class="ja__intro">
       <h1 class="ja__name">ニンジャラス</h1>
@@ -87,9 +86,7 @@ const makes = [
   .ja {
     max-width: 62ch;
     margin: 0 auto;
-    /* No NavPill on this page, so no --nav-clearance to respect — a plain
-       bottom rhythm instead of 96px reserved for a bar that is not here. */
-    padding: clamp(32px, 8vw, 72px) 20px clamp(48px, 10vw, 80px);
+    padding: clamp(32px, 8vw, 72px) 20px calc(var(--nav-clearance, 80px) + var(--space-xl));
     color: var(--color-text);
   }
   .ja__name {
