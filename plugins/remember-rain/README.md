@@ -90,11 +90,25 @@ is byte-identical apart from the intended file.
 The tool deliberately has **no command to add, rename, move or delete cards**.
 Structural changes belong in Scrivener's UI, by the author.
 
-## Important
+## Local sync
 
-Writing into the package does **not** update ninjaruss.net. The author still
-re-exports from Scrivener. Any agent finishing a write should say so rather than
-claim the site has changed.
+On the author’s Mac, the `net.ninjaruss.remember-rain-sync` LaunchAgent runs
+every five minutes while signed in. It reads the saved Scrivener project and
+refreshes `Remember Rain Manuscript/Remember Rain - Manuscript.txt` in Proton
+Drive. Share the folder with Viewer access so replacing the manuscript file
+keeps the same folder invitation. The reader copy includes the main manuscript
+in binder order and omits Dead Ends, scene handles, and `%%` comments.
+
+The same job refreshes already tracked Markdown files whose paths still match
+cards in Manuscript, Characters, Story Plan, and World. It skips independent
+working-tree edits. Use Scrivener’s normal export for new or moved files and
+metadata sidecars. Public site updates still go through Git and deployment.
+
+The worker log and last successful run are in
+`~/Library/Application Support/Remember Rain Sync/`. To pause on this Mac, run
+`launchctl bootout "gui/$(id -u)/net.ninjaruss.remember-rain-sync"`. To resume,
+bootstrap `~/Library/LaunchAgents/net.ninjaruss.remember-rain-sync.plist` in
+`gui/$(id -u)`.
 
 ## Layout
 
@@ -106,5 +120,6 @@ plugins/remember-rain/
 ├── skills/scene/SKILL.md         the drafting companion
 └── scripts/
     ├── scriv.py                  the CLI
-    └── scrivlib.py               package I/O and the safety model
+    ├── scrivlib.py               package I/O and the safety model
+    └── sync.py                   read-only package export for the Mac sync job
 ```

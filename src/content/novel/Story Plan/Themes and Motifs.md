@@ -1,181 +1,154 @@
 \#\# Themes and Motifs
 
-Recurring images and behavioral contrasts belong here. Use them through objects, repetition, placement, and consequence; characters should not explain the pattern.
+Recurring images and behavioral contrasts belong here\. Use them through objects, repetition, placement, and consequence; characters should not explain the pattern\.
 
 \#\#\# Character Carriers
 
 \| Character \| Preserves \| Mistakes for proof \| Scene question \|
-
-\|---\|---\|---\|---\|
-
+\|\-\-\-\|\-\-\-\|\-\-\-\|\-\-\-\|
 \| \*\*Rain\*\* \| possibility \| unrealized potential \| Can he act after evidence replaces fantasy? \|
-
 \| \*\*Claire\*\* \| intelligibility \| a correct model \| Can she choose responsibly without certainty? \|
-
 \| \*\*Roxana\*\* \| belonging \| indispensability \| Can she belong while someone else provides? \|
-
 \| \*\*The Pursuer\*\* \| continuity \| endurance \| Can stopping honor rather than erase the past? \|
-
 \| \*\*Vesper\*\* \| relief \| successful outcomes \| Can another person improve beyond his direction? \|
-
 \| \*\*Shiori\*\* \| traces \| the surviving record \| Can she trust what changed without preserving the receipt? \|
 
-No character is the thesis. Preserve the value inside each distortion.
+No character is the thesis\. Preserve the value inside each distortion\.
 
 \#\#\# Loose Motif Structure
 
-Use three broad, overlapping families. The detailed image sections below are manifestations of these families, not separate symbolic systems that each require a complete arc.
+Use three broad, overlapping families\. The detailed image sections below are manifestations of these families, not separate symbolic systems that each require a complete arc\.
 
-\- \*\*Movement / Stillness:\*\* rain, falling, commuting, roads, walking, standing, the Pursuer never running, the Circuit Line, correction, and the outbound train. Motion is not automatically progress. Opening movement lacks chosen direction; ending direction lacks a guaranteed result.
+\- \*\*Movement / Stillness:\*\* rain, falling, commuting, roads, walking, standing, the Pursuer never running, the Circuit Line, correction, and the outbound train\. Motion is not automatically progress\. Opening movement lacks chosen direction; ending direction lacks a guaranteed result\.
+\- \*\*Record / Evidence / Trace:\*\* notebook, two lines, glass, archive, models, recordings, marks, ledgers, government documents, Imprints, and Rain's final factual knowledge\. A record can establish what happened without completing what happens next\.
+\- \*\*Contact / Intervention:\*\* reaching, carrying, steadying, helping, accepting help, extraction through touch, Roxana's care, Claire's offered hand, Vesper's hand, the Ghost's palm, and Rain's final gesture\. Ask when intervention preserves another person's participation and when it replaces it\.
 
-\- \*\*Record / Evidence / Trace:\*\* notebook, two lines, glass, archive, models, recordings, marks, ledgers, government documents, Imprints, and Rain's final factual knowledge. A record can establish what happened without completing what happens next.
-
-\- \*\*Contact / Intervention:\*\* reaching, carrying, steadying, helping, accepting help, extraction through touch, Roxana's care, Claire's offered hand, Vesper's hand, the Ghost's palm, and Rain's final gesture. Ask when intervention preserves another person's participation and when it replaces it.
-
-Character imagery remains specific: Rain has gold/Ghost/Clone/Split; Claire has Static/lens/silence; Roxana has fire/scars/lighter; the Pursuer has steam/greatcoat; Shiori has tools/marks/recordings; Vesper has glass/archive. \*\*Consumption / Cost / Spending\*\* remains exploratory rather than locked as a fourth major motif.
+Character imagery remains specific: Rain has gold/Ghost/Clone/Split; Claire has Static/lens/silence; Roxana has fire/scars/lighter; the Pursuer has steam/greatcoat; Shiori has tools/marks/recordings; Vesper has glass/archive\. \*\*Consumption / Cost / Spending\*\* remains exploratory rather than locked as a fourth major motif\.
 
 \#\#\# Contrasts in Action
 
-\- \*\*Rain / Pursuer:\*\* Rain hesitates at an open road; the Pursuer follows the supplied heading.
+\- \*\*Rain / Pursuer:\*\* Rain hesitates at an open road; the Pursuer follows the supplied heading\.
+\- \*\*Rain / Vesper:\*\* Rain leaves the next response unsettled; Vesper acts from finished evidence\.
+\- \*\*Rain / Claire:\*\* both can prepare forever—one protects possibility, the other certainty\.
+\- \*\*Claire / Roxana:\*\* Claire diagnoses; Roxana tends the visible wound\.
+\- \*\*Claire / Vesper:\*\* Claire eventually hands a decision back; Vesper completes it for the person\.
+\- \*\*Roxana / Vesper:\*\* Roxana spends herself; Vesper spends part of the other person\.
+\- \*\*Shiori / Vesper:\*\* Shiori patches and leaves the seam; Vesper corrects the source\.
+\- \*\*Shiori / Rain:\*\* she signs imperfect work; he stops before evidence can measure him\.
+\- \*\*Pursuer / Vesper:\*\* one obeys process; the other takes control because process is too slow\.
 
-\- \*\*Rain / Vesper:\*\* Rain leaves the next response unsettled; Vesper acts from finished evidence.
-
-\- \*\*Rain / Claire:\*\* both can prepare forever—one protects possibility, the other certainty.
-
-\- \*\*Claire / Roxana:\*\* Claire diagnoses; Roxana tends the visible wound.
-
-\- \*\*Claire / Vesper:\*\* Claire eventually hands a decision back; Vesper completes it for the person.
-
-\- \*\*Roxana / Vesper:\*\* Roxana spends herself; Vesper spends part of the other person.
-
-\- \*\*Shiori / Vesper:\*\* Shiori patches and leaves the seam; Vesper corrects the source.
-
-\- \*\*Shiori / Rain:\*\* she signs imperfect work; he stops before evidence can measure him.
-
-\- \*\*Pursuer / Vesper:\*\* one obeys process; the other takes control because process is too slow.
-
-\*\*Drafting risk:\*\* If a contrast cannot produce different actions in the same immediate problem, it is not ready for the draft.
+\*\*Drafting risk:\*\* If a contrast cannot produce different actions in the same immediate problem, it is not ready for the draft\.
 
 \#\#\# Rain and Weather
 
-\*\*Forms and progression:\*\* Rain opens beneath a downpour while unable to fall. Heavy rain continues through Arcs 1–3, then thins as the correction spreads. Corrected districts in Arc 4 are dry and quiet. In Arc 5, clean rain follows the physical collapse of the apparatus and water loop. The ending carries Rain away by train.
+\*\*Forms and progression:\*\* Rain opens beneath a downpour while unable to fall\. Heavy rain continues through Arcs 1–3, then thins as the correction spreads\. Corrected districts in Arc 4 are dry and quiet\. In Arc 5, clean rain follows the physical collapse of the apparatus and water loop\. The ending carries Rain away by train\.
 
-\*\*Carriers:\*\* Rain's suspended movement, the city's water system, the correction boundary, and the final train.
+\*\*Carriers:\*\* Rain's suspended movement, the city's water system, the correction boundary, and the final train\.
 
-\*\*Drafting risk:\*\* The clean rain is causal, not moral approval from the world. Rain remains unfinished when the weather changes.
+\*\*Drafting risk:\*\* The clean rain is causal, not moral approval from the world\. Rain remains unfinished when the weather changes\.
 
 \#\#\# Notebook and Pen
 
-\*\*Forms:\*\* Rain spins the pen and fills the notebook with first lines. Other characters do not remark on either object.
+\*\*Forms:\*\* Rain spins the pen and fills the notebook with first lines\. Other characters do not remark on either object\.
 
-\*\*Progression:\*\* The notebook is logged at prison intake and returned during escape. Every false ending closes it after one line. The outbound train is the only place the second line appears, followed by blank pages.
+\*\*Progression:\*\* The notebook is logged at prison intake and returned during escape\. Every false ending closes it after one line\. The outbound train is the only place the second line appears, followed by blank pages\.
 
-\*\*Carrier:\*\* Rain's willingness to let an attempt become evidence.
+\*\*Carrier:\*\* Rain's willingness to let an attempt become evidence\.
 
-\*\*Drafting risk:\*\* Use the exact selected opening and ending callback wording from \`Manuscript/Arc 1 - Fugitive/0 Rain intro.md\`. Do not use the notebook to explain the theme.
+\*\*Drafting risk:\*\* Use the exact selected opening and ending callback wording from \`Manuscript/Arc 1 \- Fugitive/0 Rain intro\.md\`\. Do not use the notebook to explain the theme\.
 
 \#\#\# Ghost, Clone, and Split
 
-\*\*Forms:\*\* The Ghost is faded gold with an open hand and points toward wanting rather than method. The Clone flickers, remains intangible, and lets Rain be seen without acting as himself. The Perfect Clone remains intangible but counterfeits physical presence with seamless gold fidelity. The Split speaks in Rain's voice as a ledger of failure.
+\*\*Forms:\*\* The Ghost is faded gold with an open hand and points toward wanting rather than method\. The Clone flickers, remains intangible, and lets Rain be seen without acting as himself\. The Perfect Clone remains intangible but counterfeits physical presence with seamless gold fidelity\. The Split speaks in Rain's voice as a ledger of failure\.
 
-\*\*Progression:\*\* The Ghost guides without solving. It dims as repeated Perfect Clone use impairs Rain's felt authorship and action initiation, then can recover as that temporary impairment does. Its dimming is never a warning and never a countdown. The Split is unmarked early and italicized after the mountain. In the finale Rain uses the open-hand gesture without summoning the Ghost.
+\*\*Progression:\*\* The Ghost guides without solving\. It dims as repeated Perfect Clone use impairs Rain's felt authorship and action initiation, then can recover as that temporary impairment does\. Its dimming is never a warning and never a countdown\. The Split is unmarked early and italicized after the mountain\. In the finale Rain uses the open\-hand gesture without summoning the Ghost\.
 
-\*\*Carriers:\*\* Rain's passive, Deviation, relapse, and final independent gesture.
+\*\*Carriers:\*\* Rain's passive, Deviation, relapse, and final independent gesture\.
 
-\*\*Drafting risk:\*\* The Perfect Clone is perfected stasis, not growth. Never decide whether the Ghost or Split are separate beings.
+\*\*Drafting risk:\*\* The Perfect Clone is perfected stasis, not growth\. Never decide whether the Ghost or Split are separate beings\.
 
 \#\#\# Contact / Intervention — Hands
 
-\*\*Forms and progression:\*\* Claire solves a small problem and Rain permits it. Roxana accepts Vesper's steadying hand and is altered. Claire later offers Rain a sincere hand in the still room and he cannot answer. The Ghost offers Roxana a hand that asks nothing and she accepts. Rain finally repeats the open-hand gesture without calling a guide.
+\*\*Forms and progression:\*\* Claire solves a small problem and Rain permits it\. Roxana accepts Vesper's steadying hand and is altered\. Claire later offers Rain a sincere hand in the still room and he cannot answer\. The Ghost offers Roxana a hand that asks nothing and she accepts\. Rain finally repeats the open\-hand gesture without calling a guide\.
 
-\*\*Carriers:\*\* Claire, Roxana, Vesper, the Ghost, and Rain.
+\*\*Carriers:\*\* Claire, Roxana, Vesper, the Ghost, and Rain\.
 
-\*\*Drafting risk:\*\* Keep the pattern physical. Nobody names or interprets it.
+\*\*Drafting risk:\*\* Keep the pattern physical\. Nobody names or interprets it\.
 
 \#\#\# Glass and Memory
 
-\*\*Forms:\*\* Intact glass stores context, chronology, access, and reversibility. Shattering returns a memory. Melt destroys the record while behavior may remain without provenance.
+\*\*Forms:\*\* Intact glass stores context, chronology, access, and reversibility\. Shattering returns a memory\. Melt destroys the record while behavior may remain without provenance\.
 
-\*\*Progression:\*\* The archive first appears as evidence of transparent, reversible care. Roxana's Melt exposes the cost of destroying context. Rain's extraction produces a prism while changing his relation to the completed record.
+\*\*Progression:\*\* The archive first appears as evidence of transparent, reversible care\. Roxana's Melt exposes the cost of destroying context\. Rain's extraction produces a prism while changing his relation to the completed record\.
 
-\*\*Carriers:\*\* Vesper's archive and prism, the extracted owners, and Rain's detailed, unowned recall of his own story.
+\*\*Carriers:\*\* Vesper's archive and prism, the extracted owners, and Rain's detailed, unowned recall of his own story\.
 
-\*\*Drafting risk:\*\* Glass should feel stored and still. Vesper's foreign behavior is most unsettling as a small stance, phrase, hand movement, or reflex with no remembered lesson behind it.
+\*\*Drafting risk:\*\* Glass should feel stored and still\. Vesper's foreign behavior is most unsettling as a small stance, phrase, hand movement, or reflex with no remembered lesson behind it\.
 
 \#\#\# Fire and Scars
 
-\*\*Forms:\*\* Roxana's nervous system echoes other people's bodily pain, with damaged scar tissue amplifying it. Her own lighter channels one small Undying Flame. Base use heightens pain sensitivity; in Starborne, the same flame carries Roxana while normal pain gating is suppressed.
+\*\*Forms:\*\* Roxana's nervous system echoes other people's bodily pain, with damaged scar tissue amplifying it\. Her own lighter channels one small Undying Flame\. Base use heightens pain sensitivity; in Starborne, the same flame carries Roxana while normal pain gating is suppressed\.
 
-\*\*Progression:\*\* The prison spark occurs without the lighter and nearly empties her. In the finale she stops carrying — she stays in the room while someone else works, and still believes she belongs.
+\*\*Progression:\*\* The prison spark occurs without the lighter and nearly empties her\. In the finale she stops carrying — she stays in the room while someone else works, and still believes she belongs\.
 
-\*\*Carriers:\*\* Roxana's body, her own lighter, and accepted care.
+\*\*Carriers:\*\* Roxana's body, her own lighter, and accepted care\.
 
-\*\*Drafting risk:\*\* Standing remains costly. Do not render the flame as physical restoration.
+\*\*Drafting risk:\*\* Standing remains costly\. Do not render the flame as physical restoration\.
 
 \#\#\# Claire's Static, Lens, and Silence
 
-\*\*Forms:\*\* The Static is the collapse continuing inside Claire. The lens makes uncertainty visible and can briefly produce the Click. Silence may mean rest, relief, amputation, or emptying.
+\*\*Forms:\*\* The Static is the collapse continuing inside Claire\. The lens makes uncertainty visible and can briefly produce the Click\. Silence may mean rest, relief, amputation, or emptying\.
 
-\*\*Progression:\*\* Increasing load becomes neurological failure rather than abstract loss of intelligence. At overwatch, the ribbon dies, range collapses, the lens comes off, and Claire still says \*Go\*.
+\*\*Progression:\*\* Increasing load becomes neurological failure rather than abstract loss of intelligence\. At overwatch, the ribbon dies, range collapses, the lens comes off, and Claire still says \*Go\*\.
 
-\*\*Carriers:\*\* Claire's body, lens, ribbon, calculations, and final unmodeled instruction.
+\*\*Carriers:\*\* Claire's body, lens, ribbon, calculations, and final unmodeled instruction\.
 
-\*\*Drafting risk:\*\* Establish what a silence means through consequence. Do not turn overload into a vague reduction of intelligence or make removing the lens an instant cure.
+\*\*Drafting risk:\*\* Establish what a silence means through consequence\. Do not turn overload into a vague reduction of intelligence or make removing the lens an instant cure\.
 
 \#\#\# Shiori's Tools, Marks, and Records
 
-The evidence-as-bookmark interpretation and the Arc 5 no-bookmark wager are a \*\*working direction, not locked canon\*\*. The objects and actions below are established; their final thematic meaning remains open.
+The evidence\-as\-bookmark interpretation and the Arc 5 no\-bookmark wager are a \*\*working direction, not locked canon\*\*\. The objects and actions below are established; their final thematic meaning remains open\.
 
-\*\*Forms:\*\* Doodles and jokes identify Shiori's hand before she appears. Tools left on seams show where she stopped. Backups brace against loss; maker's marks express delight. Her recordings preserve evidence while the state ignores it.
+\*\*Forms:\*\* Doodles and jokes identify Shiori's hand before she appears\. Tools left on seams show where she stopped\. Backups brace against loss; maker's marks express delight\. Her recordings preserve evidence while the state ignores it\.
 
-\*\*Progression:\*\* Her missing work first makes Rain her suspect; what changes her mind is recognising his laugh, not a record clearing him (the charge is disproportionate, not false). Her distributed rig keeps the final fronts connected until she spends it. Afterward she turns the cameras off and puts a tool away.
+\*\*Progression:\*\* Her missing work first makes Rain her suspect; what changes her mind is recognising his laugh, not a record clearing him (the charge is disproportionate, not false)\. Her distributed rig keeps the final fronts connected until she spends it\. Afterward she turns the cameras off and puts a tool away\.
 
-\*\*Carriers:\*\* The goggles, vault, patched infrastructure, distributed feeds, cameras, and hand tools.
+\*\*Carriers:\*\* The goggles, vault, patched infrastructure, distributed feeds, cameras, and hand tools\.
 
-\*\*Drafting risk:\*\* Do not merge backups with maker's marks. Keep the unattended surveillance system mostly invisible: no camera walls, checkpoints, or central tower.
+\*\*Drafting risk:\*\* Do not merge backups with maker's marks\. Keep the unattended surveillance system mostly invisible: no camera walls, checkpoints, or central tower\.
 
 \#\#\# The Pursuer's Steam and Greatcoat
 
-\*\*Forms:\*\* Steam appears before the Pursuer is named. His greatcoat shapes heat and available moisture into a turbulent vapor defense; it creates no water and there is no plate armor. He never runs.
+\*\*Forms:\*\* Steam appears before the Pursuer is named\. His greatcoat shapes heat and available moisture into a turbulent vapor defense; it creates no water and there is no plate armor\. He never runs\.
 
-\*\*Progression:\*\* Every defense visibly spends him. Rain's question causes one unprocedural change in the steam. When the Pursuer finally stops, vapor condenses on wet wool.
+\*\*Progression:\*\* Every defense visibly spends him\. Rain's question causes one unprocedural change in the steam\. When the Pursuer finally stops, vapor condenses on wet wool\.
 
-\*\*Carriers:\*\* The Pursuer's body, service, greatcoat, supplied headings, and finite burn.
+\*\*Carriers:\*\* The Pursuer's body, service, greatcoat, supplied headings, and finite burn\.
 
-\*\*Drafting risk:\*\* Endurance must look costly rather than superhumanly free. Stopping is not defection or a sudden alliance.
+\*\*Drafting risk:\*\* Endurance must look costly rather than superhumanly free\. Stopping is not defection or a sudden alliance\.
 
 \#\#\# Gold Vocabulary
 
 Use this closed set only when the visual argument requires it:
 
 \- \`faded\` — the Ghost; wanting not yet acted on
-
 \- \`flicker\` — the Clone; borrowed motion
-
 \- \`seamless\` — the Perfect Clone; perfected counterfeit presence
-
 \- \`shine\` — a person overcoming in the present
-
 \- \`unlit\` — wanting removed
-
 \- \`stored\` — resonance held in glass
 
-\*\*Progression:\*\* Live gold moves; dead gold holds still.
+\*\*Progression:\*\* Live gold moves; dead gold holds still\.
 
-\*\*Carriers:\*\* Passives, Deviations, glass, and moments of present commitment.
+\*\*Carriers:\*\* Passives, Deviations, glass, and moments of present commitment\.
 
-\*\*Drafting risk:\*\* Gold tracks a person's relation to commitment, not power level or human worth.
+\*\*Drafting risk:\*\* Gold tracks a person's relation to commitment, not power level or human worth\.
 
 \#\#\# Global Drafting Risks
 
-\- Evil arrives through offers, forms, referrals, renovations, and schedules. It does not need to raise its voice.
-
-\- Prefer missing speeches to translated symbolism. Let Claire remove the lens, Roxana accept care, the Pursuer stop, Shiori put away the tool, and Rain board the train without a thematic debrief.
-
-\- Do not reward every good choice immediately or punish avoidance immediately.
-
-\- Keep the final prose concrete. Rain's recall stays detailed and sensory — he is not short of information or texture. What is absent is any felt moment of having chosen, anywhere in it.
-
-\- His past should feel like fiction he knows intimately, not like missing factual information. He is a reader of it, not a witness short of details. The train does not begin reconnecting him to it.
-
-\- Leave the future open through new choices and consequences, not through promised recovery of the old emotional connection.
+\- Evil arrives through offers, forms, referrals, renovations, and schedules\. It does not need to raise its voice\.
+\- Prefer missing speeches to translated symbolism\. Let Claire remove the lens, Roxana accept care, the Pursuer stop, Shiori put away the tool, and Rain board the train without a thematic debrief\.
+\- Do not reward every good choice immediately or punish avoidance immediately\.
+\- Keep the final prose concrete\. Rain's recall stays detailed and sensory — he is not short of information or texture\. What is absent is any felt moment of having chosen, anywhere in it\.
+\- His past should feel like fiction he knows intimately, not like missing factual information\. He is a reader of it, not a witness short of details\. The train does not begin reconnecting him to it\.
+\- Leave the future open through new choices and consequences, not through promised recovery of the old emotional connection\.

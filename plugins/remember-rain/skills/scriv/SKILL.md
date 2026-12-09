@@ -67,9 +67,10 @@ Verified behaviour: the RTF writer preserves each document's own font, tab stops
 and margins, and round-trips byte-exactly for ASCII, curly quotes, em-dashes,
 braces, backslashes, CJK and astral emoji.
 
-**After writing to the package, the author must re-export in Scrivener** for
-`ninjaruss.net` to reflect the change. Say so when you finish a write; do not
-claim the site has updated.
+The author's Mac sync job refreshes matching, tracked site exports locally.
+Use Scrivener's normal export for new or moved files and metadata sidecars.
+Check the local export after a write and verify deployment before reporting a
+public update.
 
 ## Scene card format
 
