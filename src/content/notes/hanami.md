@@ -25,3 +25,4 @@ The cold wind slowly returned
 「しょうがない」と自分に言い聞かせた\
 And meandered on, looking back\
 それでも、あの二つの花がもう少し近づけたらいいな
+---
