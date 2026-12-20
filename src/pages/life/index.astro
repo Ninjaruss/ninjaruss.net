@@ -17,7 +17,7 @@ const memories = records.filter(record => record.kind === 'experience').sort((a,
 const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 ---
 
-<BaseLayout title="About" description="Ninjaruss on life in Fukuoka, writing Remember Rain, and what he sees when he reads his old notes." ogImage={protagonist.portrait ?? undefined} ogType="profile">
+<BaseLayout title="About" description="Ninjaruss on why he moved to Fukuoka, what he’s grateful for, and why he’s writing Remember Rain." ogImage={protagonist.portrait ?? undefined} ogType="profile">
   <NavPill />
   <div class="life life--about">
     <header class="life__intro">
@@ -27,16 +27,18 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long
       </div>
       <div class="life__hello">
         <h1 class="p4g-heading">{protagonist.name}</h1>
-        <p class="life__introduction">I’m bad at noticing when I’ve changed. Reading back through these notes, I can see things I missed while they were happening.</p>
+        <p class="life__introduction">I’m a weeb studying Japanese in Fukuoka. It took me a while to admit how much I wanted to come here and how much I wanted to write a story of my own.</p>
       </div>
     </header>
 
     <div class="life__content">
         <section id="making" class="life__section" aria-label="About me and my work">
           <div class="prose">
-            <p>Most of my notes are <a href="/notes/memory-archive">one-shot writing sprints</a>. I throw down whatever’s on my mind and sometimes come back to find I’ve been circling the same thing for months. In <a href="/notes/avoidance">Avoidance</a>, I wrote about letting texts and calls sit because I didn’t know what to do with what I was feeling.</p>
-            <p>Since moving to Fukuoka, I’ve told someone how I felt without knowing where it would go. I’ve also spent hours talking or singing with friends and let that be enough for the day. I still get embarrassed saying how I feel. In <a href="/now/2026-12">Uncertainty</a>, I realized I’d gotten a little more comfortable with my own voice, even after years of thinking the singing and videos I’d done didn’t amount to much.</p>
-            <p>Some of that finds its way into what I make. I wrote <a href="/showcase/marie-video-essay">a poem in Marie’s style</a> because I recognized how much she kept to herself. In <em>Remember Rain</em>, I’m writing a guy with a notebook full of first lines and no second ones. I know the appeal of leaving a story there. It can still be as good as I imagine it.</p>
+            <p>In middle school I played Yu-Gi-Oh! with friends and read <em>Pokémon Adventures</em> at the library. I kept finding things I loved that came from Japan, but I figured I should get my life in order before spending time on Japanese. I wrote <a href="/notes/reason-for-japan">Reason for Japan</a> while I was applying to language school. By then, I’d spent enough time asking whether it was worth trying.</p>
+            <p>“<a href="/notes/i-am-ninjaruss">In spite of it all, I am Ninjaruss</a>” sounds like a big declaration. In the same note, I wrote about spending most of the previous day on <em>Dead by Daylight</em> and getting in a few minutes of Japanese flashcards. I was trying to figure out how to stick with what I wanted even on a day that looked like that.</p>
+            <p>These days I can spend hours talking or singing with friends in Fukuoka and let that be enough for the day. I still want to get better at the things I care about. In <a href="/now/2026-12">Uncertainty</a>, I’m trying to figure out how to do that without losing how much I’m enjoying being here.</p>
+            <p>I’ve had loving parents, a stable home, and a lot of people whose work made my life more interesting. In <a href="/notes/gratitude">Gratitude</a>, I wrote about thanking the people who made my cart-pushing job a little easier. I keep coming back to what I can do that might make somebody else’s day a little better, too.</p>
+            <p>I still remember the feeling that lingered after I finished <em>Persona 4 Golden</em> and <em>Gurren Lagann</em>. I’m writing <em>Remember Rain</em> because I’d like to make a story that stays with somebody the way those stories stayed with me.</p>
           </div>
           {/* These two rows said what they were only in an aria-label, so on
               screen they read as orphaned text under a rule. The heading each
