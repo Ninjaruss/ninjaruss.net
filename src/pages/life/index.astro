@@ -17,7 +17,7 @@ const memories = records.filter(record => record.kind === 'experience').sort((a,
 const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 ---
 
-<BaseLayout title="About" description="Ninjaruss: an otaku, aspiring writer, and Japanese learner living in Fukuoka." ogImage={protagonist.portrait ?? undefined} ogType="profile">
+<BaseLayout title="About" description="Ninjaruss on Persona 4 Golden, Remember Rain, and making stories of his own." ogImage={protagonist.portrait ?? undefined} ogType="profile">
   <NavPill />
   <div class="life life--about">
     <header class="life__intro">
@@ -27,52 +27,29 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long
       </div>
       <div class="life__hello">
         <h1 class="p4g-heading">{protagonist.name}</h1>
-        <p class="life__introduction">I’m a weeb living in Fukuoka, studying Japanese and writing a visual novel called <a href="/novel">Remember Rain</a>. I can usually explain why I’m avoiding something and then go right back to avoiding it. This site is mostly evidence of the times I actually tried.</p>
+        <p class="life__introduction">I liked Marie from <em>Persona 4 Golden</em> enough to write a poem in her style and go meet her English voice actor, Eden Riegel, in LA.</p>
         <a class="life__contact-link" href="#contact" data-astro-reload>Say hello</a>
       </div>
     </header>
 
     <div class="life__content">
-        <section id="making" class="life__section" aria-labelledby="making-title">
-          <h2 id="making-title" class="p4g-heading">Along the way</h2>
-          <div class="life__experiences">
-            <section aria-labelledby="experience-stories">
-              <h3 id="experience-stories">The stories that go all out</h3>
-              <p>I used to play “Sorairo Days” to get through university classes. It got me to watch <em>Gurren Lagann</em>, which I thought was a little childish at first. Then I kept thinking about it. It went all out on the idea that you can push past your limits. With <em>Remember Rain</em>, I want to make something that stays with someone the way that show stayed with me. Rain wants to change, too. He keeps slipping back into old habits.</p>
-              <ul class="life__sources">
-                <li><a href="/shelf/gurren-lagann">Gurren Lagann</a></li>
-                <li><a href="/notes/why-one-must-fall">Why One Must Fall</a></li>
-              </ul>
-            </section>
-            <section aria-labelledby="experience-fukuoka">
-              <h3 id="experience-fukuoka">Going to a café alone</h3>
-              <p>In <em>Persona 4 Golden</em>, I got to spend time with people without worrying about fitting in or keeping up with schoolwork. In Fukuoka, I went to a café alone and ended up with a bartender I could talk to. I tried solo karaoke too, and now I want to get good at it. I’d already built <a href="/showcase/utasync">Utasync</a> so I could loop a line of a Japanese song until the words stuck.</p>
-              <ul class="life__sources">
-                <li><a href="/shelf/persona-4-golden">Persona 4 Golden</a></li>
-                <li><a href="/now/2026-11">Coincidences</a></li>
-              </ul>
-            </section>
-            <section aria-labelledby="experience-memory">
-              <h3 id="experience-memory">What sticks with me</h3>
-              <p>Ask me what happens in a story I love and I might remember the feeling before I remember the plot. That’s one reason I write things down here. “veil” by Keina Suda is the song I play most, and I still wanted to know why. I made a video going through the lyrics. They’re bittersweet in a way you could miss if you were just enjoying the music.</p>
-              <ul class="life__sources">
-                <li><a href="/notes/memory-archive">Memory Archive</a></li>
-                <li><a href="/shelf/veil">veil by Keina Suda</a></li>
-              </ul>
-            </section>
+        <section id="making" class="life__section" aria-label="About me and my work">
+          <div class="prose">
+            <p>Marie puts a lot of what she feels into poems she keeps private. I related to that more than I expected, so naturally I made <a href="/showcase/marie-video-essay">a whole video essay about her</a>. It took me a couple of weeks to record. What helped was writing down all these chaotic little thoughts until I could actually tell what I was trying to say. I still think the video’s a little cringy, and I’m glad I made it.</p>
+            <p>In <em>Remember Rain</em>, the visual novel I’m writing now, Rain has a notebook full of first lines and no second ones. As long as he stops there, he can still imagine how good the story could be. I know that feeling a little too well. I want to make a story that means as much to someone else as Marie meant to me. I guess I’d better write the second line.</p>
           </div>
           {/* These two rows said what they were only in an aria-label, so on
               screen they read as orphaned text under a rule. The heading each
               nav is named by is now visible, and labels it for everyone. */}
           <nav class="life__context" aria-labelledby="context-make">
-            <h3 id="context-make" class="life__context-title">What I make</h3>
+            <h2 id="context-make" class="life__context-title">What I make</h2>
             <a href="/novel">Remember Rain</a>
             <a href="https://www.youtube.com/@Ninjaruss_">YouTube</a>
             <a href="/notes">Writing</a>
             <a href="/showcase">All projects</a>
           </nav>
           <nav class="life__context" aria-labelledby="context-updates">
-            <h3 id="context-updates" class="life__context-title">Updates and practice</h3>
+            <h2 id="context-updates" class="life__context-title">Updates and practice</h2>
             <a href="/now">Current focus · Now</a>
             <a href="/japanese-journal">Japanese practice journal</a>
           </nav>
