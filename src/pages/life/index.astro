@@ -17,7 +17,7 @@ const memories = records.filter(record => record.kind === 'experience').sort((a,
 const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 ---
 
-<BaseLayout title="About" description="Ninjaruss on Persona 4 Golden, Remember Rain, and making stories of his own." ogImage={protagonist.portrait ?? undefined} ogType="profile">
+<BaseLayout title="About" description="Ninjaruss on life in Fukuoka, writing Remember Rain, and what he sees when he reads his old notes." ogImage={protagonist.portrait ?? undefined} ogType="profile">
   <NavPill />
   <div class="life life--about">
     <header class="life__intro">
@@ -27,16 +27,16 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long
       </div>
       <div class="life__hello">
         <h1 class="p4g-heading">{protagonist.name}</h1>
-        <p class="life__introduction">I liked Marie from <em>Persona 4 Golden</em> enough to write a poem in her style and go meet her English voice actor, Eden Riegel, in LA.</p>
-        <a class="life__contact-link" href="#contact" data-astro-reload>Say hello</a>
+        <p class="life__introduction">I’m bad at noticing when I’ve changed. Reading back through these notes, I can see things I missed while they were happening.</p>
       </div>
     </header>
 
     <div class="life__content">
         <section id="making" class="life__section" aria-label="About me and my work">
           <div class="prose">
-            <p>Marie puts a lot of what she feels into poems she keeps private. I related to that more than I expected, so naturally I made <a href="/showcase/marie-video-essay">a whole video essay about her</a>. It took me a couple of weeks to record. What helped was writing down all these chaotic little thoughts until I could actually tell what I was trying to say. I still think the video’s a little cringy, and I’m glad I made it.</p>
-            <p>In <em>Remember Rain</em>, the visual novel I’m writing now, Rain has a notebook full of first lines and no second ones. As long as he stops there, he can still imagine how good the story could be. I know that feeling a little too well. I want to make a story that means as much to someone else as Marie meant to me. I guess I’d better write the second line.</p>
+            <p>Most of my notes are <a href="/notes/memory-archive">one-shot writing sprints</a>. I throw down whatever’s on my mind and sometimes come back to find I’ve been circling the same thing for months. In <a href="/notes/avoidance">Avoidance</a>, I wrote about letting texts and calls sit because I didn’t know what to do with what I was feeling.</p>
+            <p>Since moving to Fukuoka, I’ve told someone how I felt without knowing where it would go. I’ve also spent hours talking or singing with friends and let that be enough for the day. I still get embarrassed saying how I feel. In <a href="/now/2026-12">Uncertainty</a>, I realized I’d gotten a little more comfortable with my own voice, even after years of thinking the singing and videos I’d done didn’t amount to much.</p>
+            <p>Some of that finds its way into what I make. I wrote <a href="/showcase/marie-video-essay">a poem in Marie’s style</a> because I recognized how much she kept to herself. In <em>Remember Rain</em>, I’m writing a guy with a notebook full of first lines and no second ones. I know the appeal of leaving a story there. It can still be as good as I imagine it.</p>
           </div>
           {/* These two rows said what they were only in an aria-label, so on
               screen they read as orphaned text under a rule. The heading each
@@ -69,7 +69,7 @@ const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long
     </div>
 
     <footer id="contact" class="life__contact">
-      <h2>Say hello</h2>
+      <h2>Contact</h2>
       <div class="life__contact-links">
         <a id="life-mail" hidden></a>
         <noscript><span>mailbox [at] ninjaruss [dot] net</span></noscript>

@@ -6,7 +6,6 @@
 .life__hello h1 { font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.1; margin: 0 0 var(--space-lg); overflow-wrap: anywhere; }
 .life__introduction { max-width: 56ch; font-size: clamp(1rem, 1.7vw, 1.25rem); line-height: 1.8; margin: 0 0 var(--space-lg); }
 .life a { text-underline-offset: .25em; }
-.life__contact-link { display: inline-flex; align-items: center; min-height: 44px; }
 .life__experiences { max-width: 100%; }
 .life__experiences section { padding-bottom: var(--space-xl); margin-bottom: var(--space-xl); border-bottom: 1px solid var(--color-border); }
 .life__experiences h3 { font: 1.15rem var(--font-display); margin: 0 0 var(--space-md); }
@@ -43,9 +42,7 @@
   .life__portrait-label { font-size: 1rem; left: var(--space-sm); bottom: var(--space-xs); }
   .life__hello { display: contents; }
   .life__hello h1 { align-self: center; font-size: clamp(1.1rem, 5.3vw, 2.4rem); margin: 0; white-space: nowrap; }
-  .life__introduction, .life__contact-link { grid-column: 1 / -1; }
-  .life__introduction { margin: var(--space-sm) 0 0; }
-  .life__contact-link { justify-self: start; }
+  .life__introduction { grid-column: 1 / -1; margin: var(--space-sm) 0 0; }
   .life__contact { margin-top: var(--space-xl); }
 }
 
