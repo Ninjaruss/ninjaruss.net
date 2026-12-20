@@ -1,17 +1,12 @@
 <section class="traces" aria-labelledby="traces-title" data-traces-bar>
-  <!-- A heading, not a link. The gold "Leave a trace" button sits in the same
-       strip and goes to the same place, so the title was the second of two
-       adjacent links to /traces (the scrolling rows are the third, but they
-       deep-link to their own message). It keeps naming the region via
-       aria-labelledby either way. -->
   <h2 class="traces-title" id="traces-title">Guestbook</h2>
+  <a class="sign" href="/traces#sign">Sign the guestbook</a>
   <div class="traces-lane" tabindex="0" aria-label="Recent messages">
     <p class="traces-fallback">A few words from people passing through.</p>
     <div class="traces-track" hidden>
       <ul class="traces-messages"></ul>
     </div>
   </div>
-  <a class="sign" href="/traces">Leave a trace</a>
 </section>
 
 <script>
@@ -59,7 +54,7 @@
           list.append(item);
         }
         if (!list.children.length) {
-          fallback.textContent = 'Be the first to leave a trace.';
+          fallback.textContent = 'Be the first to sign.';
           return;
         }
         // Close the loop without repeating messages for screen readers or
@@ -130,6 +125,7 @@
   #personal-hub .traces-title, #personal-hub .sign { flex-shrink: 0; }
   #personal-hub .traces-lane {
     flex: 1;
+    min-width: 0;
     overflow: hidden;
     border-inline: 1px solid var(--line);
     min-height: 44px;
@@ -172,7 +168,6 @@
   @keyframes traces-flow { to { transform: translateX(calc(-1 * var(--traces-distance))); } }
   @media (max-width: 700px) {
     #personal-hub .traces { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 6px; }
-    /* One word now, so nothing to stack: the base row flex is correct here. */
     #personal-hub .traces-title { grid-area: 1 / 1; }
     #personal-hub .sign { grid-area: 1 / 2; font-size: 13px; padding-inline: 10px; }
     #personal-hub .traces-lane { grid-area: 2 / 1 / 3 / -1; border-inline: 0; border-top: 1px solid var(--line); }

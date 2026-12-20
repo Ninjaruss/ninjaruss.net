@@ -17,28 +17,30 @@ catch { unavailable = true; }
 <BaseLayout title="Traces · Guestbook" description="A few words from people passing through. Leave a message in the guestbook.">
   <NavPill />
   <div class="container">
-    <header class="traces-header">
+    <header class="traces-header" id="sign" tabindex="-1">
       <span class="p4g-tab">Traces · Guestbook</span>
-      <h1 class="traces-title"><span class="p4g-heading">Leave a trace</span></h1>
+      <h1 class="traces-title"><span class="p4g-heading">Sign the guestbook</span></h1>
       <span class="p4g-underline" aria-hidden="true"></span>
     </header>
 
     {unavailable && <p class="empty-state" role="status">The guestbook is temporarily unavailable. Please come back later.</p>}
     {!unavailable && <form id="traces-form" class="traces-form" method="post">
+      <p>Leave a short public message using your name or a nickname.</p>
       <div class="traces-form__row">
-        <label for="tr-name">Name</label>
-        <input id="tr-name" name="name" type="text" maxlength={NAME_MAX_LENGTH} required />
+        <label for="tr-name">Name or nickname</label>
+        <input id="tr-name" name="name" type="text" autocomplete="nickname" maxlength={NAME_MAX_LENGTH} required />
       </div>
       <div class="traces-form__row">
         <label for="tr-message">Message</label>
-        <input
+        <textarea
           id="tr-message"
           name="message"
-          type="text"
+          rows="2"
           maxlength={MESSAGE_MAX_LENGTH}
-          placeholder="one line"
+          aria-describedby="tr-message-limit"
           required
-        />
+        ></textarea>
+        <p class="traces-form__hint" id="tr-message-limit">Up to {MESSAGE_MAX_LENGTH} characters.</p>
       </div>
       <!-- Honeypot: hidden from real visitors, off-screen rather than display:none
            (some bots skip display:none fields specifically). -->
@@ -47,7 +49,7 @@ catch { unavailable = true; }
         <input id="tr-website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
       <button type="submit" class="traces-form__submit p4g-sweep">
-        <span>Sign the guestbook</span>
+        <span>Post message</span>
       </button>
       <p id="traces-form__status" class="traces-form__status" role="status"></p>
     </form>}
@@ -70,9 +72,8 @@ catch { unavailable = true; }
 <style>
   .traces-header {
     max-width: 60ch;
-    margin: 0 auto var(--space-2xl);
-    padding-bottom: var(--space-xl);
-    border-bottom: var(--border-thick) solid var(--color-gold-dim);
+    margin: 0 auto var(--space-lg);
+    scroll-margin-top: var(--space-lg);
   }
 
   .traces-header :global(.p4g-tab) {
@@ -107,7 +108,8 @@ catch { unavailable = true; }
     color: var(--color-text-muted);
   }
 
-  .traces-form__row input {
+  .traces-form__row input,
+  .traces-form__row textarea {
     min-height: 44px;
     padding: var(--space-sm) var(--space-md);
     background: var(--color-bg-elevated);
@@ -120,7 +122,15 @@ catch { unavailable = true; }
     font-size: var(--text-base);
   }
 
-  .traces-form__row input:focus-visible {
+  .traces-form__row textarea { resize: vertical; }
+
+  .traces-form__hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .traces-form__row input:focus-visible,
+  .traces-form__row textarea:focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
     border-color: var(--color-gold);
@@ -249,7 +259,7 @@ catch { unavailable = true; }
       };
 
       if (submitBtn) submitBtn.disabled = true;
-      status.textContent = '';
+      status.textContent = 'Posting your message…';
       status.removeAttribute('data-tone');
 
       try {
@@ -285,7 +295,7 @@ catch { unavailable = true; }
         list?.prepend(li);
 
         form.reset();
-        status.textContent = 'Signed — thanks for leaving a trace.';
+        status.textContent = 'Your message was added to the guestbook.';
       } catch {
         status.textContent = 'Network error — please try again.';
         status.dataset.tone = 'error';

@@ -1,10 +1,10 @@
 ## Current Arc
 
-**Arc:** Arc II — Social Maxxing
-**Stat:** Sincerity
-**Updated:** October 2026
+**Arc:** Iteration Arc
+**Stat:** Expression
+**Updated:** December 2026
 
-I am now in Japan. I'm taking steps to make myself more outgoing to build relationships with people. Balancing that out with practicing a little bit of Japanese.
+Now having learned a lot of how I am as a person recently, I must refine and adjust things knowing who I am right now towards what I want to get done. Iterate on what is going well for me and constantly adjust.
 
 ## The Question
 

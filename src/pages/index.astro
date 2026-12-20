@@ -7,12 +7,11 @@ import { publicNotes } from '../utils/notes';
 import { formatDate } from '../utils/dates';
 import { stripMarkdown } from '../utils/content';
 
-const [notes, now, lFile, shelf, journal] = await Promise.all([
+const [notes, now, lFile, shelf] = await Promise.all([
   getCollection('notes'),
   getCollection('now', ({ data }) => !data.draft),
   getEntry('showcase', 'l-file'),
   getCollection('shelf', ({ data }) => !data.draft),
-  getEntry('notes', 'jp-journal'),
 ]);
 const posts = publicNotes(notes).filter(entry => entry.data.publishedAt).slice(0, 3);
 const latestNow = now.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())[0];
@@ -20,12 +19,6 @@ const latestNow = now.sort((a, b) => b.data.publishedAt.getTime() - a.data.publi
 const nowOpening = stripMarkdown(latestNow?.body.split(/\n\s*\n/).find(paragraph => paragraph.trim() && !/^[#<]/.test(paragraph.trim())) ?? '');
 const nowExcerpt = nowOpening.match(/^.*?[.!?](?:\s|$)/)?.[0].trim() || nowOpening;
 
-// Row 3's two cards were a heading, one line and a watermark. Each now states
-// what it is holding, so the height they already occupy says something: the
-// journal's newest dated entry (same `## YYYY-MM-DD` headings the journal page
-// indexes, ascending, so the last match is the latest) and the shelf's size.
-const journalLatest = [...(journal?.body ?? '').matchAll(/^##\s+(\d{4}-\d{2}-\d{2})\s*$/gm)].at(-1)?.[1];
-const journalLatestDate = journalLatest ? new Date(`${journalLatest}T00:00:00Z`) : null;
 const shelfCount = shelf.length;
 ---
 
@@ -43,7 +36,7 @@ const shelfCount = shelf.length;
 <div>
 <h1>NINJARUSS</h1>
 <p class="motto">In spite of it all...</p>
-<p class="intro">I’m a weeb living in Fukuoka, writing a visual novel called Remember Rain. I have a habit of understanding myself instead of changing anything, so this site is mostly the evidence against that: writing, videos, Japanese, and small tools I wanted to exist. The stories that stayed with me went all out — I’d like to make one that does that for someone else.</p>
+<p class="intro">I’m a weeb in Fukuoka writing a visual novel.</p>
 </div>
 <nav class="about-links" aria-label="About and contact">
 <a href="/life">About</a>
@@ -127,12 +120,6 @@ const shelfCount = shelf.length;
 {/* A short story premise; the novel desk develops the emotional stakes. */}
 <p class="premise">One stolen pair of goggles turns Rain’s detour home into a life he cannot plan. Between a city offering relief and people who challenge what he believes about himself, he keeps trying to discover what he wants—and how to live with the consequences.</p>
 </section>
-  <a class="tile japanese-journal" href="/japanese-journal">
-<img class="journal-emblem" src="/images/emblems/torii.svg" alt="" aria-hidden="true">
-<h2>Japanese journal<span class="arrow" aria-hidden="true">→</span></h2>
-<p>Short entries I write as I learn, mistakes included.</p>
-{journalLatestDate && <p class="tile-meta">Last entry <time datetime={journalLatest}>{formatDate(journalLatestDate)}</time></p>}
-</a>
   <a class="tile shelf" href="/shelf">
 <div class="shelf-text">
 <h2>Shelf<span class="arrow" aria-hidden="true">→</span></h2>
@@ -337,7 +324,6 @@ const shelfCount = shelf.length;
 /* The whole-card tiles carry the arrow straight in the <h2> — there is no
    inner <a> to hang it on — so they need the same flex gap the heading links
    above get, or the arrow sits flush against the last letter. */
-#personal-hub .japanese-journal h2,
 #personal-hub .shelf h2 {
   display: inline-flex;
   align-items: center;
@@ -527,9 +513,9 @@ const shelfCount = shelf.length;
   max-width: none;
 }
 #personal-hub .shelf {
-  grid-column: span 7;
+  grid-column: span 12;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
   padding: 24px;
@@ -566,8 +552,7 @@ const shelfCount = shelf.length;
 #personal-hub .posters img:nth-child(even) {
   transform: rotate(5deg) translateY(3px);
 }
-#personal-hub .now,
-#personal-hub .japanese-journal {
+#personal-hub .now {
   padding: 24px;
 }
 #personal-hub .now {
@@ -576,12 +561,10 @@ const shelfCount = shelf.length;
   flex-direction: column;
   text-decoration: none;
 }
-#personal-hub .now h2,
-#personal-hub .japanese-journal h2 {
+#personal-hub .now h2 {
   margin: 10px 0 7px;
 }
-#personal-hub .now p,
-#personal-hub .japanese-journal p {
+#personal-hub .now p {
   color: var(--muted);
   font-size: 15px;
 }
@@ -596,31 +579,9 @@ const shelfCount = shelf.length;
 #personal-hub .tile-read { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: 18px; color: var(--gold); font-weight: 600; }
 #personal-hub .tile-meta { margin-top: 10px; font: 12px/1.5 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
 #personal-hub .now:hover,
-#personal-hub .japanese-journal:hover,
 #personal-hub .shelf:hover { text-decoration: none; }
 #personal-hub .now:hover .tile-read { text-decoration: underline; text-underline-offset: 4px; }
-#personal-hub .japanese-journal:hover h2,
 #personal-hub .shelf:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
-#personal-hub .japanese-journal {
-  grid-column: span 5;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  /* Was centred, which left .tile-read's margin-top:auto nothing to push
-     against — the footer row has to sit on the card's bottom edge the way
-     the Now card's does. */
-  justify-content: flex-start;
-}
-#personal-hub .japanese-journal > :not(.journal-emblem) { position: relative; }
-#personal-hub .journal-emblem {
-  position: absolute;
-  right: -12px;
-  bottom: -12px;
-  width: 130px;
-  height: 130px;
-  opacity: 0.08;
-  pointer-events: none;
-}
 /* Outbound links only. A site map here duplicated nine of its ten entries
    from the cards and the header above it, and the tenth (Traces) is
    TracesBar's own title link. */
@@ -651,7 +612,7 @@ const shelfCount = shelf.length;
 @media (min-width: 701px) and (max-width: 1023px) {
   #personal-hub .grid > * { grid-column: span 6; }
   #personal-hub .video-art img { aspect-ratio: 16/9; }
-  #personal-hub .shelf { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #personal-hub .grid > .shelf { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   #personal-hub {
@@ -676,8 +637,7 @@ const shelfCount = shelf.length;
   #personal-hub .projects,
   #personal-hub .novel,
   #personal-hub .shelf,
-  #personal-hub .now,
-  #personal-hub .japanese-journal {
+  #personal-hub .now {
     padding: 20px;
   }
   #personal-hub .video-art img {

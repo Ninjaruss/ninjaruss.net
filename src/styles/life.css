@@ -12,33 +12,22 @@
 .life__experiences h3 { font: 1.15rem var(--font-display); margin: 0 0 var(--space-md); }
 .life__experiences p { line-height: 1.8; margin: 0 0 var(--space-sm); }
 .life__experiences a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-gold); }
-.life__day { margin-bottom: var(--space-xl); scroll-margin-top: var(--space-xl); }
-.life__day h3 { font: .9rem var(--font-mono); color: var(--color-text-muted); }
+.life__sources { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); padding: 0; margin: 0; list-style: none; }
 .life__record { display: block; padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-border); text-decoration: none; color: var(--color-text); }
 .life__record strong { display: block; font-size: 1.2rem; overflow-wrap: anywhere; }
 .life__record p { line-height: 1.7; color: var(--color-text-muted); margin: var(--space-sm) 0 0; overflow-wrap: anywhere; }
 .life__record time { display: block; color: var(--color-text-muted); font-size: .85rem; margin-bottom: var(--space-sm); }
 .life__record:hover strong { color: var(--color-gold); }
-.life__month { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-md); margin-bottom: var(--space-md); }
-.life__month summary { cursor: pointer; padding: var(--space-md) 0; min-height: 44px; }
-.life__calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs); max-width: 500px; }
-.life__calendar > * { display: flex; justify-content: center; align-items: center; min-height: 44px; }
-.life__calendar a { color: var(--color-black); background: var(--color-gold); text-decoration: none; font-weight: 700; }
-.life__weekday { font-size: .75rem; color: var(--color-text-muted); }
-.life__calendar-day { color: var(--color-text-muted); }
 .life__destination-list { list-style: none; padding: 0; }
 .life__destination-list li { display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
 .life__destination-list a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 .life__region { margin-bottom: var(--space-xl); }
-.life__map { position: relative; height: 240px; margin: var(--space-xl) 24px; border: 1px solid var(--color-border); background-color: var(--color-bg-elevated); background-image: radial-gradient(var(--color-border-strong) 1px, transparent 1px); background-size: 20px 20px; }
-.life__map > a { position: absolute; left: var(--map-x); top: var(--map-y); transform: translate(-50%, -50%); width: 44px; height: 44px; display: grid; place-items: center; background: var(--color-gold); color: var(--color-black); text-decoration: none; }
 .life__contact { margin-top: var(--space-3xl); border-top: 1px solid var(--color-border); padding-top: var(--space-xl); }
 .life__contact h2 { font-size: 1.2rem; margin: 0 0 var(--space-md); }
 .life__contact-links { display: flex; gap: var(--space-sm) var(--space-xl); flex-wrap: wrap; }
 .life__contact-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .life__contact-links a[hidden] { display: none; }
 .life a:focus-visible, .life summary:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 4px; }
-.life__calendar a:focus-visible, .life__map a:focus-visible { outline: 3px solid var(--color-text); outline-offset: 4px; }
 .life__detail { max-width: 850px; }
 .life__back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-xl); }
 .life__detail h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; overflow-wrap: anywhere; margin: var(--space-lg) 0; }
@@ -75,13 +64,9 @@
 }
 
 
-/* About is one reading flow; the map remains an optional native disclosure. */
+/* About is one reading flow. */
 .life--about { max-width: 1000px; }
 .life__content { max-width: 65ch; margin: 0 auto; border-top: var(--border-medium) solid var(--color-gold); padding-top: var(--space-xl); }
-.life__perspective { margin: 0 0 var(--space-2xl); line-height: 1.8; }
 .life__section { margin-bottom: var(--space-2xl); scroll-margin-top: var(--space-xl); }
 .life__section > h2 { display: block; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 var(--space-xl); }
-.life__map-disclosure { margin-top: var(--space-2xl); border-top: 1px solid var(--color-border); scroll-margin-top: var(--space-xl); }
-.life__map-disclosure summary { padding: var(--space-md) 0; min-height: 56px; cursor: pointer; color: var(--color-gold); }
-.life__map-disclosure summary span { font-size: 1.2rem; }
 .life--about .life__contact { max-width: 65ch; margin-inline: auto; scroll-margin-top: var(--space-xl); }

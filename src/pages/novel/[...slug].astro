@@ -8,7 +8,6 @@ import {
   countWords,
   flattenFolderFiles,
   findRecentFiles,
-  findFirstScene,
   STORY_FOLDER_SLUG,
 } from '../../utils/novel';
 import type { NovelFile, NovelFolder, NovelTree } from '../../utils/novel';
@@ -72,16 +71,23 @@ function folderHasContent(f: NovelFolder): boolean {
   return flattenFolderFiles(f).length > 0;
 }
 
+function hasDraft(file: NovelFile): boolean {
+  return countWords(file.body) > 0;
+}
+
 // ── Desk data ──────────────────────────────────────────────────────────
 const stats = view === 'desk' ? computeNovelStats(tree) : null;
-const latestScene = view === 'desk' ? (findRecentFiles(tree, { scenes: true, limit: 1 })[0] ?? null) : null;
-const firstScene = view === 'desk' ? findFirstScene(tree) : null;
 
 // Script — chapter-select data (manuscript only). Scene numbers run
 // continuously in reading order (same order as the prev/next page-turn).
 interface SceneRow { file: NovelFile; num: string; words: number; isLatest: boolean; }
 interface ArcGroup { title: string | null; words: number; rows: SceneRow[]; }
 const manuscriptFolder = view === 'desk' ? (tree[STORY_FOLDER_SLUG] ?? null) : null;
+const manuscriptFiles = manuscriptFolder ? flattenFolderFiles(manuscriptFolder) : [];
+const firstScene = manuscriptFiles.find(hasDraft);
+const latestScene = manuscriptFiles.length
+  ? findRecentFiles(tree, { scenes: true, limit: manuscriptFiles.length }).find(hasDraft)
+  : undefined;
 const latestScenePath = latestScene ? latestScene.path.join('/') : '';
 let sceneCounter = 0;
 const scriptArcs: ArcGroup[] = manuscriptFolder
@@ -102,6 +108,8 @@ const scriptArcs: ArcGroup[] = manuscriptFolder
       return { title, words: rows.reduce((sum, r) => sum + r.words, 0), rows };
     })
   : [];
+const draftArcs = scriptArcs.filter(arc => arc.words > 0);
+const plannedScenes = scriptArcs.flatMap(arc => arc.rows.filter(row => row.words === 0));
 
 // Binder — the outline folders (everything but the manuscript)
 interface IndexSub { title: string; files: NovelFile[]; }
@@ -122,6 +130,7 @@ const binderGroups: IndexGroup[] = view === 'desk'
 
 // ── File data ──────────────────────────────────────────────────────────
 const topFolder: NovelFolder | null = topSlug ? (tree[topSlug] ?? null) : null;
+const isScene = topSlug === STORY_FOLDER_SLUG;
 
 let file: NovelFile | null = null;
 let prevFile: NovelFile | null = null;
@@ -129,12 +138,14 @@ let nextFile: NovelFile | null = null;
 let crumbTitles: string[] = [];
 if (view === 'file' && topFolder && filePath) {
   const siblings = flattenFolderFiles(topFolder);
-  const idx = siblings.findIndex((f) => f.path.join('/') === filePath);
-  file = siblings[idx] ?? null;
-  prevFile = siblings[idx - 1] ?? null;
-  nextFile = siblings[idx + 1] ?? null;
+  file = siblings.find((f) => f.path.join('/') === filePath) ?? null;
   // Walk folder titles along the file's path (excluding the file's own slug)
   if (file) {
+    const hasText = hasDraft(file);
+    const readingOrder = isScene ? siblings.filter(scene => hasDraft(scene) === hasText) : siblings;
+    const index = readingOrder.indexOf(file);
+    prevFile = readingOrder[index - 1] ?? null;
+    nextFile = readingOrder[index + 1] ?? null;
     let cursor: NovelFolder | undefined = topFolder;
     crumbTitles = [topFolder.title];
     for (const seg of file.path.slice(1, -1)) {
@@ -143,7 +154,8 @@ if (view === 'file' && topFolder && filePath) {
     }
   }
 }
-const isScene = topSlug === STORY_FOLDER_SLUG;
+const isPlanned = isScene && file !== null && !hasDraft(file);
+const deskAnchor = isPlanned ? 'planned-scenes' : topFolder?.slug;
 
 const pageTitle =
   view === 'file' && file ? `${file.title} — Remember Rain` : 'Remember Rain';
@@ -153,8 +165,8 @@ const pageTitle =
   title={pageTitle}
   description="A story in progress about a young fugitive, unexpected connections, and learning to live without knowing what his choices will make of him."
 >
-  <NavPill backLink={view === 'file' && topFolder ? `/novel#${topFolder.slug}` : undefined}
-           backLabel={view === 'file' && topFolder ? topFolder.title : undefined} />
+  <NavPill backLink={deskAnchor ? `/novel#${deskAnchor}` : undefined}
+           backLabel={isPlanned ? 'Planned scenes' : topFolder?.title} />
 
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
@@ -196,23 +208,23 @@ const pageTitle =
           <h2 class="desk-script__heading">Script</h2>
           <span class="desk-script__count">{stats.storyWords.toLocaleString('en-US')} words</span>
         </header>
-        {scriptArcs.length === 0 && <p class="desk-empty">No scenes yet.</p>}
-        {scriptArcs.map((arc) => (
+        {draftArcs.length === 0 && <p class="desk-empty">No drafted scenes yet.</p>}
+        {draftArcs.map((arc) => (
           <section class="desk-arc">
             {arc.title && (
               <h3 class="desk-arc__header">
                 <span>{arc.title}</span>
-                <span class="desk-arc__count">{arc.words ? `${arc.words.toLocaleString('en-US')} words` : 'Planned'}</span>
+                <span class="desk-arc__count">{arc.words.toLocaleString('en-US')} words</span>
               </h3>
             )}
             <ol class="desk-arc__list">
-              {arc.rows.map((row) => (
+              {arc.rows.filter(row => row.words > 0).map((row) => (
                 <li>
                   <a class="scene-row p4g-sweep" href={fileUrl(row.file)}>
                     <span class="scene-row__num" aria-hidden="true">{row.num}</span>
                     <span class="scene-row__title">{row.file.title}</span>
                     {row.isLatest && <span class="scene-row__latest">latest</span>}
-                    <span class:list={['scene-row__words', { 'scene-row__words--planned': row.words === 0 }]}>{row.words ? `${row.words.toLocaleString('en-US')} words` : 'Planned'}</span>
+                    <span class="scene-row__words">{row.words.toLocaleString('en-US')} words</span>
                   </a>
                 </li>
               ))}
@@ -220,8 +232,9 @@ const pageTitle =
           </section>
         ))}
       </section>
-      <nav id="planning" class="desk-binder p3r-animate" style="--stagger-delay: 90ms" aria-label="Planning documents · contains spoilers">
-        <h2 class="desk-binder__heading">Planning <span>· contains spoilers</span></h2>
+      <details class="desk-planning">
+        <summary class="desk-binder__heading">Planning <span>· contains spoilers</span></summary>
+        <nav id="planning" class="desk-binder" aria-label="Planning documents">
         {binderGroups.map((group) => (
           <section class="binder-panel" id={group.slug}>
             <h2 class="binder-panel__header">{group.title}</h2>
@@ -248,7 +261,18 @@ const pageTitle =
             ))}
           </section>
         ))}
-      </nav>
+        {plannedScenes.length > 0 && (
+          <section class="binder-panel desk-planned" id="planned-scenes">
+            <h2 class="binder-panel__header">Planned scenes</h2>
+            <ol class="binder-panel__list">
+              {plannedScenes.map(row => (
+                <li><a href={fileUrl(row.file)}><span>{row.num} </span>{row.file.title}</a></li>
+              ))}
+            </ol>
+          </section>
+        )}
+        </nav>
+      </details>
 
     </div>
   )}
@@ -263,7 +287,7 @@ const pageTitle =
       <nav class="novel-crumb p3r-animate" aria-label="Breadcrumb">
         <a href="/novel">desk</a>
         <span aria-hidden="true">/</span>
-        <a href={`/novel#${topFolder.slug}`}>{crumbTitles.join(' / ').toLowerCase()}</a>
+        <a href={`/novel#${deskAnchor}`}>{(isPlanned ? 'planned scenes' : crumbTitles.join(' / ').toLowerCase())}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{file.title.toLowerCase()}</span>
       </nav>
@@ -276,7 +300,7 @@ const pageTitle =
           </div>
           <h1 class="reading__title">{file.title}</h1>
           <div class="reading__rule" aria-hidden="true"></div>
-          {isScene && countWords(file.body) === 0 && <p>This scene is planned. There is no draft to read yet.</p>}
+          {isPlanned && <p>This scene is planned. There is no draft to read yet.</p>}
           <div class="reading__body" set:html={file.body} />
         </article>
       </div>

@@ -255,6 +255,12 @@
   align-items: start;
   margin-bottom: 3rem;
 }
+.desk-planning > summary {
+  cursor: pointer;
+  margin-bottom: var(--space-lg);
+}
+.desk-binder, .binder-panel { scroll-margin-top: var(--space-lg); }
+.desk-planned { grid-column: 1 / -1; }
 .desk-binder__heading {
   /* Spans the grid rather than taking the first column as a panel-sized cell. */
   grid-column: 1 / -1;
@@ -534,7 +540,6 @@
   .binder-panel__list a { padding: 12px 0 12px 10px; }
   .scene-row { padding: 10px 12px; gap: 10px; }
   .scene-row__words { display: none; } /* keep rows to number + title on narrow screens */
-  .scene-row__words--planned { display: inline; }
 
   .novel-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 

@@ -50,41 +50,6 @@ const now = defineCollection({
   }),
 });
 
-// Sessions collection — logged work sessions (Japanese, writing, streams, …)
-const sessions = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    publishedAt: z.coerce.date(),
-    stats: z.array(z.enum(['Determination', 'Insight', 'Expression', 'Sincerity', 'Chaos'])),
-    summary: z.string(),
-    memorable: z.string().optional(),
-    streamed: z.boolean().default(false),
-    reflection: z.string().optional(), // bounded mirror synthesis (2-3 sentences)
-    nextStep: z.string().optional(),   // the one forward-pointing action
-    quest: z.string().optional(),      // active-quest text this session advanced
-    draft: z.boolean().default(false),
-  }),
-});
-
-// Social links — bonds / connections for the Bonds panel
-const socialLinks = defineCollection({
-  type: 'content',
-  schema: z.object({
-    name: z.string(),
-    arcana: z.string(),
-    affinity: z.string(),
-    rank: z.number().min(0).max(5).default(0),
-    stat: z.enum(['Determination', 'Insight', 'Expression', 'Sincerity', 'Chaos']).optional(),
-    reachedDate: z.string().optional(),
-    lore: z.string().optional(),
-    lastSession: z.string().optional(),
-    lastInteraction: z.string().optional(),
-    img: z.string().optional(),
-    draft: z.boolean().default(false),
-  }),
-});
-
 // Profile — legacy profile data; Life reuses only its external links. The schema lives in
 // utils/profile.ts so vitest (which cannot resolve astro:content) can test it.
 const profile = defineCollection({
@@ -97,7 +62,5 @@ export const collections = {
   notes,
   showcase,
   now,
-  sessions,
-  'social-links': socialLinks,
   profile,
 };

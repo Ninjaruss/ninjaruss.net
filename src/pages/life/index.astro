@@ -8,25 +8,18 @@ import { parseProtagonist, DEFAULT_PROTAGONIST } from '../../utils/protagonist';
 import { pickProfile } from '../../utils/profile';
 import { loadLifeExport } from '../../utils/lifeData';
 import '../../styles/life.css';
-import { renderLifeMap } from '../../../packages/life-ui/life-map.mjs';
-import '../../../packages/life-ui/life-map.css';
 
 let protagonist = DEFAULT_PROTAGONIST;
-try { protagonist = parseProtagonist(await readFile(join(process.cwd(), 'src/content/sessions/_protagonist.md'), 'utf8')); } catch {}
+try { protagonist = parseProtagonist(await readFile(join(process.cwd(), 'src/data/_protagonist.md'), 'utf8')); } catch {}
 const profile = pickProfile(await getCollection('profile'))?.data;
 const { records } = await loadLifeExport();
 const memories = records.filter(record => record.kind === 'experience').sort((a, b) => b.date.localeCompare(a.date));
-const people = records.filter(record => record.kind === 'person');
-const months = [...new Set(memories.map(memory => memory.date.slice(0, 7)))];
-const days = [...new Set(memories.map(memory => memory.date))];
 const dateLabel = (date: string) => new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-const monthLabel = (month: string) => new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T12:00:00Z`));
-const mapHtml = renderLifeMap({records,hrefForRecord:record=>`/life/${record.id}`});
 ---
 
 <BaseLayout title="About" description="Ninjaruss: an otaku, aspiring writer, and Japanese learner living in Fukuoka." ogImage={protagonist.portrait ?? undefined} ogType="profile">
   <NavPill />
-  <div class="life life--about" data-life>
+  <div class="life life--about">
     <header class="life__intro">
       <div class="life__portrait-frame">
         {protagonist.portrait && <img class="life__portrait" src={protagonist.portrait} alt="Portrait of Ninjaruss" width="640" height="640" fetchpriority="high" />}
@@ -34,30 +27,38 @@ const mapHtml = renderLifeMap({records,hrefForRecord:record=>`/life/${record.id}
       </div>
       <div class="life__hello">
         <h1 class="p4g-heading">{protagonist.name}</h1>
-        <p class="life__introduction">I’m an otaku, and I’m writing a visual novel called Remember Rain. I make videos, write, and build tools around the things I love.</p>
+        <p class="life__introduction">I’m a weeb living in Fukuoka, studying Japanese and writing a visual novel called <a href="/novel">Remember Rain</a>. I can usually explain why I’m avoiding something and then go right back to avoiding it. This site is mostly evidence of the times I actually tried.</p>
         <a class="life__contact-link" href="#contact" data-astro-reload>Say hello</a>
       </div>
     </header>
 
     <div class="life__content">
-        <p class="life__perspective">The stories that stay with me are the ones that go all out. I want to make something that does that for someone else.</p>
         <section id="making" class="life__section" aria-labelledby="making-title">
           <h2 id="making-title" class="p4g-heading">Along the way</h2>
           <div class="life__experiences">
+            <section aria-labelledby="experience-stories">
+              <h3 id="experience-stories">The stories that go all out</h3>
+              <p>I used to play “Sorairo Days” to get through university classes. It got me to watch <em>Gurren Lagann</em>, which I thought was a little childish at first. Then I kept thinking about it. It went all out on the idea that you can push past your limits. With <em>Remember Rain</em>, I want to make something that stays with someone the way that show stayed with me. Rain wants to change, too. He keeps slipping back into old habits.</p>
+              <ul class="life__sources">
+                <li><a href="/shelf/gurren-lagann">Gurren Lagann</a></li>
+                <li><a href="/notes/why-one-must-fall">Why One Must Fall</a></li>
+              </ul>
+            </section>
             <section aria-labelledby="experience-fukuoka">
-              <h3 id="experience-fukuoka">Finding my feet in Fukuoka</h3>
-              <p>I’m living in Fukuoka and studying Japanese. Going to cafés alone, trying solo karaoke, and starting conversations have led to experiences and connections I wouldn’t have found by staying comfortable. Not every attempt works out, but I want to keep giving myself those opportunities.</p>
-              <a href="/now/2026-11">From “Coincidences” · November 2026 →</a>
+              <h3 id="experience-fukuoka">Going to a café alone</h3>
+              <p>In <em>Persona 4 Golden</em>, I got to spend time with people without worrying about fitting in or keeping up with schoolwork. In Fukuoka, I went to a café alone and ended up with a bartender I could talk to. I tried solo karaoke too, and now I want to get good at it. I’d already built <a href="/showcase/utasync">Utasync</a> so I could loop a line of a Japanese song until the words stuck.</p>
+              <ul class="life__sources">
+                <li><a href="/shelf/persona-4-golden">Persona 4 Golden</a></li>
+                <li><a href="/now/2026-11">Coincidences</a></li>
+              </ul>
             </section>
-            <section aria-labelledby="experience-marie">
-              <h3 id="experience-marie">Making the Marie essay</h3>
-              <p>I liked Marie from Persona 4 Golden enough to make a whole video essay about her. Making it was also a way to express myself through a character I related to. I’m proud I pushed through the friction to finish it.</p>
-              <a href="/showcase/marie-video-essay">Watch the essay and read how it came together →</a>
-            </section>
-            <section aria-labelledby="experience-utasync">
-              <h3 id="experience-utasync">Learning through songs</h3>
-              <p>I found that repeating Japanese songs and breaking down their lyrics helped the words stick. I wanted to repeat specific lines and check their meanings, so I built Utasync around that. It’s one way I’ve turned something I enjoy into something I can use.</p>
-              <a href="/showcase/utasync">Why I built Utasync →</a>
+            <section aria-labelledby="experience-memory">
+              <h3 id="experience-memory">What sticks with me</h3>
+              <p>Ask me what happens in a story I love and I might remember the feeling before I remember the plot. That’s one reason I write things down here. “veil” by Keina Suda is the song I play most, and I still wanted to know why. I made a video going through the lyrics. They’re bittersweet in a way you could miss if you were just enjoying the music.</p>
+              <ul class="life__sources">
+                <li><a href="/notes/memory-archive">Memory Archive</a></li>
+                <li><a href="/shelf/veil">veil by Keina Suda</a></li>
+              </ul>
             </section>
           </div>
           {/* These two rows said what they were only in an aria-label, so on
@@ -77,53 +78,16 @@ const mapHtml = renderLifeMap({records,hrefForRecord:record=>`/life/${record.id}
           </nav>
         </section>
 
-        {memories.length > 0 && (
+      {memories.length > 0 && (
         <section id="memories" class="life__section" aria-labelledby="memories-title">
-          <h2 id="memories-title" class="p4g-heading">Memories</h2>
-          {days.map(day => <div id={`day-${day}`} class="life__day">
-            <h3><time datetime={day}>{dateLabel(day)}</time></h3>
-            {memories.filter(memory => memory.date === day).map(memory => <a class="life__record" href={`/life/${memory.id}`}><strong>{memory.title}</strong><p>{memory.body.length > 180 ? `${memory.body.slice(0, 180)}…` : memory.body}</p></a>)}
-          </div>)}
+          <h2 id="memories-title" class="p4g-heading">Selected memories</h2>
+          {memories.map(memory => (
+            <a class="life__record" href={`/life/${memory.id}`}>
+              <time datetime={memory.date}>{dateLabel(memory.date)}</time>
+              <strong>{memory.title}</strong>
+            </a>
+          ))}
         </section>
-        )}
-
-        {memories.length > 0 && (
-        <section id="calendar" class="life__section" aria-labelledby="calendar-title">
-          <h2 id="calendar-title" class="p4g-heading">Calendar</h2>
-          {months.map((month, index) => {
-            const first = new Date(`${month}-01T12:00:00Z`);
-            const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
-            return <details class="life__month" open={index === 0}>
-              <summary>{monthLabel(month)}</summary>
-              <div class="life__calendar" aria-label={monthLabel(month)}>
-                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(label => <span class="life__weekday">{label}</span>)}
-                {Array.from({ length: first.getUTCDay() }, () => <span aria-hidden="true"></span>)}
-                {Array.from({ length: count }, (_, i) => {
-                  const date = `${month}-${String(i + 1).padStart(2, '0')}`;
-                  const hasMemory = days.includes(date);
-                  return hasMemory ? <a href={`#day-${date}`} data-astro-reload aria-label={`Read memories from ${dateLabel(date)}`}>{i + 1}</a> : <span class="life__calendar-day">{i + 1}</span>;
-                })}
-              </div>
-            </details>;
-          })}
-        </section>
-        )}
-
-        {people.length > 0 && (
-        <section id="people" class="life__section" aria-labelledby="people-title">
-          <h2 id="people-title" class="p4g-heading">People</h2>
-          {people.map(person => <a class="life__record" href={`/life/${person.id}`}><strong>{person.title}</strong><p>{person.body.length > 180 ? `${person.body.slice(0, 180)}…` : person.body}</p></a>)}
-        </section>
-        )}
-      {/* Gated like Memories, Calendar and People. With no published snapshot
-          the map has no markers, so this opened onto an empty illustration —
-          the one record-driven surface that still invited a click when there
-          was nothing behind it. */}
-      {records.length > 0 && (
-      <details id="places" class="life__map-disclosure" data-life-map-disclosure>
-        <summary><span class="p4g-heading">Explore the map</span></summary>
-        <div set:html={mapHtml} />
-      </details>
       )}
     </div>
 
@@ -140,5 +104,4 @@ const mapHtml = renderLifeMap({records,hrefForRecord:record=>`/life/${record.id}
 
 <script>
   import '../../scripts/life';
-  import '../../../packages/life-ui/life-map.js';
 </script>

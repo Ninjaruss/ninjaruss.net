@@ -5,15 +5,33 @@ import { stripMarkdown, hasMinimalContent } from '../utils/content';
 import { formatDate } from '../utils/dates';
 import { sortProjects } from '../utils/showcase';
 
-// Live projects lead; archived ones follow. See src/utils/showcase.ts for why
-// this is not a plain date sort.
+const featuredSlugs = ['utasync', 'l-file'];
 const all = await getCollection('showcase', ({ data }) => !data.draft);
-const entries = sortProjects(all.map(entry => ({ entry, ...entry.data }))).map(({ entry }) => entry);
+const featured = featuredSlugs.flatMap(slug => all.filter(entry => entry.slug === slug));
+const otherProjects = all.filter(entry => !featuredSlugs.includes(entry.slug));
+const groups = [
+  { title: 'Featured projects', entries: featured },
+  { title: 'More projects', entries: sortProjects(otherProjects.map(entry => ({ entry, ...entry.data }))).map(({ entry }) => entry) },
+];
 ---
-{entries.map(entry => (
-  <ListItem href={`/showcase/${entry.slug}`} slug={entry.slug} title={entry.data.title}
-    subtitle={entry.data.description ?? stripMarkdown(entry.body).slice(0, 90)}
-    meta={[entry.data.status, (entry.data.updatedAt ?? entry.data.publishedAt) && `${entry.data.updatedAt ? 'Updated' : 'Published'} ${formatDate((entry.data.updatedAt ?? entry.data.publishedAt)!)}`].filter(Boolean).join(' · ')}
-    emblem={entry.data.emblem} contentType="showcase" showType={false} stacked={true}
-    searchableContent={stripMarkdown(entry.body).slice(0, 500)} hasMinimalContent={hasMinimalContent(entry.body)} />
+{groups.filter(({ entries }) => entries.length > 0).map(({ title, entries }) => (
+  <div role="group" aria-label={title}>
+    <p class="project-group-title">{title}</p>
+    {entries.map(entry => (
+      <ListItem href={`/showcase/${entry.slug}`} slug={entry.slug} title={entry.data.title}
+        subtitle={entry.data.description ?? stripMarkdown(entry.body).slice(0, 90)}
+        meta={[entry.data.status, (entry.data.updatedAt ?? entry.data.publishedAt) && `${entry.data.updatedAt ? 'Updated' : 'Published'} ${formatDate((entry.data.updatedAt ?? entry.data.publishedAt)!)}`].filter(Boolean).join(' · ')}
+        emblem={entry.data.emblem} contentType="showcase" showType={false} stacked={true}
+        searchableContent={stripMarkdown(entry.body).slice(0, 500)} hasMinimalContent={hasMinimalContent(entry.body)} />
+    ))}
+  </div>
 ))}
+
+<style>
+  .project-group-title {
+    margin: 0;
+    padding: var(--space-md) var(--space-lg) var(--space-xs);
+    color: var(--color-gold);
+    font: var(--text-xs)/1.5 var(--font-mono);
+  }
+</style>
