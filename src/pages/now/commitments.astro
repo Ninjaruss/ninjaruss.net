@@ -1,16 +1,265 @@
 ---
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
-import { Content } from '../../data/commitments.md';
+import { frontmatter } from '../../data/commitments.md';
+import { STAT_COLORS, type StatName } from '../../utils/sessions';
+
+interface Project {
+  id: string;
+  title: string;
+  description: string;
+  emblems: StatName[];
+  purpose: string;
+  next: string;
+  together: string;
+  commitment?: string;
+  link?: { label: string; href: string };
+  featured?: { label: string; href: string };
+  update?: { date: string; text: string };
+}
+
+const projects: Project[] = frontmatter.projects;
+const meanings: Record<StatName, string> = {
+  Determination: 'The will to continue',
+  Insight: 'Seeing through the noise',
+  Expression: 'Making something from nothing',
+  Sincerity: 'Meaning what you say',
+  Chaos: 'Embracing the unexpected',
+};
 ---
 
-<ReadingLayout title="Commitments" description="What I’m working toward and where we might work together.">
-  <article>
-    <header class="reading-header">
-      <nav class="writing-links" aria-label="Now navigation">
-        <a href="/now">← Now</a>
-      </nav>
-      <h1 class="p4g-heading">Commitments</h1>
-    </header>
-    <div class="prose"><Content /></div>
-  </article>
+<ReadingLayout title="Commitments" description="What I’m working toward and where we might work together." wide>
+  <header class="reading-header">
+    <nav class="writing-links" aria-label="Now navigation">
+      <a href="/now">← Now</a>
+    </nav>
+    <h1 class="p4g-heading">Commitments</h1>
+  </header>
+
+  <commitment-menu>
+    <div class="project-menu" role="tablist" aria-label="Projects" hidden>
+      {projects.map(({ id, title }) => (
+        <button type="button" role="tab" id={`tab-${id}`} aria-controls={id}>
+          {title}
+        </button>
+      ))}
+    </div>
+
+    <div class="project-panels">
+      {projects.map(({ id, title, description, emblems, purpose, next, together, commitment, link, featured, update }) => (
+        <section class="project-panel" id={id} aria-labelledby={`title-${id}`}>
+          <ul class="project-emblems" aria-label="Project emblems" style={`--emblem-count: ${emblems.length}`}>
+            {emblems.map(emblem => (
+              <li style={`--emblem-color: ${STAT_COLORS[emblem]}`}>
+                <details>
+                  <summary aria-label={emblem} aria-describedby={`${id}-${emblem}-meaning`}>
+                    <img src={`/images/emblems/${emblem.toLowerCase()}.webp`} width="160" height="160" alt="" />
+                    <span>{emblem}</span>
+                    <span class="emblem-meaning" id={`${id}-${emblem}-meaning`}>{meanings[emblem]}</span>
+                  </summary>
+                </details>
+              </li>
+            ))}
+          </ul>
+          <h2 id={`title-${id}`}>{title}</h2>
+          <p class="project-description">{description}</p>
+          <p class="project-purpose">{purpose}</p>
+          <dl>
+            <div><dt>Possible next step</dt><dd>{next}</dd></div>
+            {commitment && <div><dt>Commitment</dt><dd>{commitment}</dd></div>}
+            <div><dt>Together</dt><dd>{together}</dd></div>
+          </dl>
+          {(link || featured) && <div class="writing-links">
+            {featured && <a href={featured.href}>{featured.label}</a>}
+            {link && <a href={link.href}>{link.label}</a>}
+          </div>}
+          {update && <p class="project-update"><time datetime={update.date}>{update.date}</time> · {update.text}</p>}
+        </section>
+      ))}
+    </div>
+  </commitment-menu>
+
 </ReadingLayout>
+
+<script>
+  class CommitmentMenu extends HTMLElement {
+    connectedCallback() {
+      const menu = this.querySelector<HTMLElement>('[role="tablist"]');
+      const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(this.querySelectorAll<HTMLElement>('.project-panel'));
+      if (!menu || tabs.length === 0 || tabs.length !== panels.length) return;
+
+      const select = (index: number, focus = false) => {
+        tabs.forEach((tab, position) => {
+          const selected = position === index;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          panels[position].hidden = !selected;
+        });
+        if (focus) tabs[index].focus();
+      };
+
+      panels.forEach((panel, index) => {
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tabs[index].id);
+        panel.tabIndex = 0;
+      });
+
+      tabs.forEach((tab, index) => {
+        tab.onclick = () => select(index);
+        tab.onkeydown = event => {
+          const last = tabs.length - 1;
+          const next = {
+            ArrowDown: index === last ? 0 : index + 1,
+            ArrowRight: index === last ? 0 : index + 1,
+            ArrowUp: index === 0 ? last : index - 1,
+            ArrowLeft: index === 0 ? last : index - 1,
+            Home: 0,
+            End: last,
+          }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          select(next, true);
+        };
+      });
+
+      select(0);
+      menu.hidden = false;
+    }
+  }
+
+  if (!customElements.get('commitment-menu')) {
+    customElements.define('commitment-menu', CommitmentMenu);
+  }
+</script>
+
+<style>
+  .reading-header { padding-bottom: var(--space-sm); margin-bottom: var(--space-lg); }
+
+  commitment-menu {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .project-menu[hidden] + .project-panels { grid-column: 1 / -1; }
+
+  .project-menu {
+    padding: var(--space-sm) 0;
+  }
+
+  .project-menu button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.55rem 1.4rem 0.55rem 0.8rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: 600 1rem/1.2 var(--font-body);
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .project-menu button::before {
+    content: '';
+    position: absolute;
+    inset: 2px 0;
+    z-index: -1;
+    background: var(--color-bg-elevated);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+  }
+
+  .project-menu button:hover::before { background: var(--color-bg-surface); }
+  .project-menu button[aria-selected="true"] { color: var(--color-text-on-gold); }
+  .project-menu button[aria-selected="true"]::before { background: var(--color-gold); }
+
+  :is(.project-menu button, .project-panel, .project-emblems summary):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .project-panel {
+    padding: clamp(1rem, 3vw, 2rem);
+    border-top: 3px solid var(--color-gold);
+    background: var(--color-bg-elevated);
+  }
+
+  .project-menu[hidden] + .project-panels .project-panel + .project-panel { margin-top: var(--space-lg); }
+
+  .project-emblems {
+    display: grid;
+    grid-template-columns: repeat(var(--emblem-count), minmax(0, 1fr));
+    max-width: calc(var(--emblem-count) * 8rem);
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0 0 var(--space-md);
+    padding: 0;
+  }
+
+  .project-emblems summary {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    position: relative;
+    color: var(--emblem-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+  }
+
+  .project-emblems summary::-webkit-details-marker { display: none; }
+
+  .project-emblems img {
+    width: clamp(58px, 9vw, 96px);
+    max-width: 100%;
+    height: auto;
+    border-bottom: 3px solid var(--emblem-color);
+  }
+
+  .emblem-meaning {
+    visibility: hidden;
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: var(--space-xs);
+    border: 1px solid var(--emblem-color);
+    background: var(--color-bg-deep);
+    color: var(--color-text);
+    font-weight: 400;
+  }
+
+  .project-emblems :is(details[open] .emblem-meaning, summary:focus-visible .emblem-meaning) {
+    visibility: visible;
+  }
+
+  @media (hover: hover) {
+    .project-emblems summary:hover .emblem-meaning { visibility: visible; }
+  }
+
+  .project-panel h2 {
+    font: 1.8rem/1.15 var(--font-display);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .project-purpose { max-width: 58ch; margin: 0; }
+  .project-description, .project-update { color: var(--color-text-muted); font-size: 0.9rem; }
+  .project-description { margin: 0 0 var(--space-sm); }
+  .project-update { border-top: 1px solid var(--color-border); padding-top: var(--space-sm); }
+  .project-panel dl { display: grid; gap: var(--space-xs); margin: var(--space-md) 0 var(--space-xs); }
+  .project-panel dt { font-size: 0.8rem; font-weight: 700; color: var(--color-text-muted); }
+  .project-panel dd { margin: 0; }
+  .project-panel .writing-links { gap: 0 var(--space-md); }
+
+  @media (max-width: 670px) {
+    commitment-menu { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+    .project-menu:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xs); padding: 0; }
+    .project-menu button { font-size: 0.9rem; }
+  }
+</style>
