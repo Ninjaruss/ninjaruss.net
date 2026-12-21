@@ -1,9 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { readFileSync } from 'fs';
-import { join } from 'path';
 import ReadingLayout from '../layouts/ReadingLayout.astro';
-import { parseCurrentArc } from '../utils/currentArc';
 
 const allNowPosts = await getCollection('now', ({ data }) => !data.draft);
 const sortedPosts = allNowPosts.sort((a, b) =>
@@ -20,20 +17,16 @@ const lastUpdated = latestPost.data.publishedAt.toLocaleDateString('en-US', {
   day: 'numeric',
 });
 
-let questsRaw = '';
-try {
-  questsRaw = readFileSync(join(process.cwd(), 'src/data/_quests.md'), 'utf-8');
-} catch {
-  /* Missing file → no focus line. */
-}
-const currentArc = parseCurrentArc(questsRaw);
 ---
 
 <ReadingLayout title="Now" description="What I'm currently focused on.">
   <header class="reading-header">
     <span class="p4g-tab">Life lately</span>
     <h1 class="p4g-heading">Now</h1>
-    {currentArc && <p class="reading-description"><strong>{currentArc.arc}.</strong> {currentArc.decision}</p>}
+    <p class="reading-description">What I’m working toward and where we might work together.</p>
+    <nav class="writing-links" aria-label="Current pursuits">
+      <a href="/now/commitments">Commitments →</a>
+    </nav>
   </header>
   <article aria-label={latestPost.data.title}>
     <header class="now-entry-header">

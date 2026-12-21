@@ -1,0 +1,16 @@
+---
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { Content } from '../../data/commitments.md';
+---
+
+<ReadingLayout title="Commitments" description="What I’m working toward and where we might work together.">
+  <article>
+    <header class="reading-header">
+      <nav class="writing-links" aria-label="Now navigation">
+        <a href="/now">← Now</a>
+      </nav>
+      <h1 class="p4g-heading">Commitments</h1>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</ReadingLayout>

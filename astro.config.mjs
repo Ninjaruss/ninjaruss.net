@@ -79,6 +79,7 @@ export default defineConfig({
     '/journal': '/notes',
     '/writing': '/notes',
     '/notes/jp-journal': '/japanese-journal',
+    '/notes/current-objectives': '/now/commitments',
     /* The favourites filter (`?fav=1`) no longer exists on /shelf. These used to
        be prerendered pages calling Astro.redirect(…, 301) — which a static build
        cannot express, so each served a 200 meta-refresh document with a bare

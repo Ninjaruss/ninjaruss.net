@@ -684,62 +684,16 @@ homepage rewrite and was deleted on 2026-11-13.
 `traces.astro` now — the homepage ticker is read-only, and the submit form lives
 exclusively on `/traces`.
 
-## Sessions & the arc card (now on `/now`)
+## Now and Commitments
 
-The `sessions` collection logs work sessions (Japanese, writing, streams) as
-hand-written markdown — create a `.md` in `src/content/sessions/` (VS Code
-snippet: type `session` + Tab). These files are currently an inert historical
-archive: nothing reads them anymore (see below), so creating new ones is
-optional bookkeeping, not something any page depends on.
+`/now` renders the latest dated entry from `src/content/now/` and links to
+its archive and to `/now/commitments`. Edit `src/data/commitments.md` when
+a milestone, agreement, or invitation changes. It uses the shared reading
+layout and sits outside the dated Now archive and Writing collection.
 
-**Second correction (2026-11-13 audit):** `/about` itself no longer exists — it
-is a 301 to `/life` (see the Life section), and `/life` carries no arc card
-either. So every "`/about`" below should be read as the historical page, not a
-current destination; the arc card's only home is `/now`.
+The earlier session logs, quests, and Current Arc belong to the site's
+history. The emblem artwork is still used in page transitions.
 
-The arc card that now lives on **`/now`** — not `/about`; see the correction below — traces back to `/status`
-(spec: docs/superpowers/specs/2026-08-18-status-page-arc-revamp-design.md),
-which was rebuilt 2026-08 from a four-screen session-log pause menu into a
-single flat screen, because the log required per-stream maintenance that
-competed with the actual writing/Japanese-learning work it was meant to
-reflect. `/status` was then merged into `/about`
-(spec: docs/superpowers/specs/2026-08-19-about-status-merge-design.md) once it
-became clear the two pages were two one-screen answers to "who is this?" that
-already shared the protagonist header, the profile links, and the mailbox —
-only the arc card and the `LV n` chip were unique to `/status`. Both `/status`
-and `/stream` now 301 to `/life`. The surviving framing: the About page is a
-profile that has a status, not a status screen that has a profile — and it's
-still viewer-facing, not a personal tracker: the arc card's job is "what
-chapter of the story is this, and what's currently being decided" — not "how
-many sessions has Russ logged."
-
-- **Arc card** (`.arc-card`) — **this is on `/now`, not `/about`.**
-  CORRECTION (2026-09-30 audit): everything this bullet used to claim about
-  `/about` was stale. Verified against the live site: `/about` contains no
-  `arc-card` element and no arc content at all, while `/now` contains both. The
-  markup lives at `now.astro:74-86`, its CSS at `now.astro:191-259`, and only
-  `now.astro` imports `parseCurrentArc()` (`now.astro:7,35`). `about.css`
-  contained no `.arc-card` rule either, and that file no longer exists (deleted
-  2026-11-13). **Further correction (2026-11-13):** the
-  homepage About tile (`#stream-tile`) that used to teaser the same `_quests.md`
-  section no longer exists — the homepage rewrite deleted it, and nothing on the
-  homepage reads `_quests.md` now. Apart from where it
-  lives, the rest of this bullet describes the card accurately. Whole-card accent-colored by the arc's stat (border/kicker/
-  updated stamp use `STAT_COLORS`), with a stat emblem badge
-  (`/images/emblems/<stat>.webp`, 160px) on a dark circular plate for contrast (the
-  emblem PNGs are opaque-white-background line art and wash out if dropped
-  directly on a pale accent color like Insight). Sourced from a
-  `## Current Arc` section in `_quests.md` (`**Arc:**`/`**Stat:**`/
-  `**Updated:**` fields + a decision paragraph), parsed by
-  `parseCurrentArc()` (`src/utils/currentArc.ts`). An absent or incomplete
-  section hides the card entirely rather than rendering blanks; an
-  unrecognized `Stat` value degrades to a neutral gold accent rather than
-  failing the build. Hand-edited, expected to change every few weeks/months —
-  not per-stream. The rest of `_quests.md` (The Question / Active / Ideas —
-  `<Stat>` / Completed) is Russ's private planning scaffold and is **not**
-  rendered anywhere. `status.css` was deleted in the merge, and its arc-card
-  rules never moved into `about.css` (itself since deleted) — they live in
-  `now.astro`'s scoped style block (see the correction above).
 - **Identity header** and **"find me elsewhere" links row** — no longer
   `/status`-specific; both survive on `/life` as `.life__intro` (portrait/name
   from `_protagonist.md`, parsed by `parseProtagonist()`,
@@ -872,7 +826,7 @@ The `splitView/` directory is modular: `contentLoader`, `emblemAnimation`, `even
 - **160px, quality 88.** The floor is set by `scripts/transition.ts`, which
   draws them onto `#transition-canvas` at `cw * 0.56` where `cw` maxes at 200 —
   so up to 112px, and the canvas has no DPR scaling. 96px was tried first and
-  under-resolved that draw. The `/now` arc badge shows them at 32px.
+  under-resolved that draw.
 
 ### Logos (`/public/images/logos/`)
 - `myanimelist.svg` — MyAnimeList logo for external link tile
