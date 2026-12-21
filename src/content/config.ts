@@ -27,7 +27,7 @@ const shelf = defineCollection({
 // /japanese-journal.
 const notes = defineCollection({
   type: 'content',
-  schema: sharedSchema,
+  schema: sharedSchema.omit({ emblem: true }),
 });
 
 // Showcase collection — projects framed as inquiries

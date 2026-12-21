@@ -1,6 +1,5 @@
 ---
 title: "Subtle Progress"
-emblem: "/images/emblems/flame.svg"
 publishedAt: 2026-01-31
 ---
 

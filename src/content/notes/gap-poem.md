@@ -1,7 +1,7 @@
 ---
 title: "A Gap in Hue"
-emblem: "/images/emblems/scroll.svg"
 publishedAt: 2026-11-28
+collections: ["poems"]
 ---
 
 I wandered in an open field filled with costumes  

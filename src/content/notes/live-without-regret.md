@@ -1,6 +1,5 @@
 ---
 title: "Live Without Regret"
-emblem: "/images/emblems/flame.svg"
 publishedAt: 2026-04-11
 ---
 

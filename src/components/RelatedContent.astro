@@ -67,8 +67,8 @@ const getSectionLabel = (entry: typeof relatedEntries[0]) => {
     <h2 class="related-content__heading">Related Content</h2>
     <div class="related-content__grid">
       {relatedEntries.map((entry) => (
-        <a href={`/${entry.type}/${entry.slug}`} class="related-card">
-          <div class="related-card__emblem">
+        <a href={`/${entry.type}/${entry.slug}`} class:list={['related-card', { 'related-card--text': entry.type === 'notes' }]}>
+          {entry.type !== 'notes' && <div class="related-card__emblem">
             <div class="related-emblem-bg"></div>
             <img
               src={entry.data.emblem || '/images/emblems/default.svg'}
@@ -76,7 +76,7 @@ const getSectionLabel = (entry: typeof relatedEntries[0]) => {
               loading="lazy"
               class="related-emblem-img"
             />
-          </div>
+          </div>}
           <div class="related-card__content">
             <span class="related-card__badge">{getSectionLabel(entry)}</span>
             <h3 class="related-card__title">{entry.data.title}</h3>
@@ -131,6 +131,9 @@ const getSectionLabel = (entry: typeof relatedEntries[0]) => {
     box-shadow: var(--shadow-hard);
     border-color: var(--color-gold);
   }
+
+  .related-card--text { justify-content: center; aspect-ratio: auto; }
+  .related-card--text .related-card__content { padding: var(--space-md); }
 
   .related-card__emblem {
     width: 100%;

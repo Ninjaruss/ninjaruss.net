@@ -1,7 +1,7 @@
 ---
 title: "花見 — Hanami"
-emblem: "/images/emblems/scroll.svg"
 publishedAt: 2026-12-09
+collections: ["poems"]
 ---
 Two flowers appeared in a sunlit clearing\
 Beneath the transformer substation\

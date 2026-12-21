@@ -1,6 +1,5 @@
 ---
 title: "Free Time"
-emblem: "/images/emblems/scroll.svg"
 publishedAt: 2026-08-24
 ---
 

@@ -1,6 +1,5 @@
 ---
 title: "Memory Archive"
-emblem: "/images/emblems/scroll.svg"
 publishedAt: 2026-11-14
 ---
 

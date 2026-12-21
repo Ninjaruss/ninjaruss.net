@@ -1,6 +1,5 @@
 ---
 title: "The Importance (and Uselessness) of Yapping"
-emblem: "/images/emblems/flame.svg"
 publishedAt: 2026-08-19
 ---
 

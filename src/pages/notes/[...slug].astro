@@ -14,11 +14,15 @@ export async function getStaticPaths() {
 }
 const { entry, newer, older } = Astro.props;
 const { Content } = await entry.render();
+const isPoem = entry.data.collections.includes('poems');
 ---
 <ReadingLayout title={entry.data.title} description={entry.data.description ?? stripMarkdown(entry.body).slice(0, 160)} image={entry.data.image} article>
   <article>
     <header class="reading-header">
-      <nav class="writing-links" aria-label="Writing navigation"><a href="/notes">← All writing</a></nav>
+      <nav class="writing-links" aria-label="Writing navigation">
+        <a href="/notes">← All writing</a>
+        {isPoem && <a href="/notes#poems">Poems</a>}
+      </nav>
       <h1 class="p4g-heading">{entry.data.title}</h1>
       <p class="writing-dates">
         {entry.data.publishedAt ? <>Published <time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time></> : 'Undated'}

@@ -1,6 +1,5 @@
 ---
 title: "Reason for Japan"
-emblem: "/images/emblems/torii.svg"
 publishedAt: 2026-03-17
 collections: ["japan"]
 ---

@@ -1,6 +1,5 @@
 ---
 title: "Animals"
-emblem: "/images/emblems/scroll.svg"
 publishedAt: 2026-03-06
 ---
 

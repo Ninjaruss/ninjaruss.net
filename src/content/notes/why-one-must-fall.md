@@ -1,6 +1,5 @@
 ---
 title: "Why One Must Fall"
-emblem: "/images/emblems/flame.svg"
 publishedAt: 2026-07-28
 updatedAt: 2026-07-30
 ---

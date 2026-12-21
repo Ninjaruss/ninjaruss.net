@@ -1,6 +1,5 @@
 ---
 title: "Live Streaming"
-emblem: "/images/emblems/shuriken.svg"
 publishedAt: 2026-03-02
 updatedAt: 2026-03-03
 ---

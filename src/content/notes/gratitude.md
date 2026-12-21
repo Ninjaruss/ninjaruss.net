@@ -1,6 +1,5 @@
 ---
 title: "Gratitude"
-emblem: "/images/emblems/scroll.svg"
 publishedAt: 2026-02-01
 ---
 
