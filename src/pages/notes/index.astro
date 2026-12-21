@@ -5,18 +5,19 @@ import { publicNotes } from '../../utils/notes';
 import { formatDate } from '../../utils/dates';
 
 const entries = publicNotes(await getCollection('notes'));
+const notes = entries.filter(entry => !entry.data.collections.includes('poems'));
+const poems = entries.filter(entry => entry.data.collections.includes('poems'));
 const starterNotes = [
   { slug: 'i-am-ninjaruss', summary: 'What “in spite of it all” means to me.' },
   { slug: 'reason-for-japan', summary: 'From manga at the library to language school in Fukuoka.' },
   { slug: 'gratitude', summary: 'What pushing carts taught me about giving back.' },
 ].flatMap(({ slug, summary }) => {
-  const entry = entries.find(note => note.slug === slug);
+  const entry = notes.find(note => note.slug === slug);
   return entry ? [{ entry, summary }] : [];
 });
-const poems = entries.filter(entry => entry.data.collections.includes('poems'));
 const archiveSections = [
+  { id: 'archive', title: 'Notes and essays', notes },
   { id: 'poems', title: 'Poems', notes: poems },
-  { id: 'archive', title: 'All writing', notes: entries },
 ].filter(section => section.notes.length > 0);
 ---
 <ReadingLayout title="Writing" description="Personal essays, notes, and poems by Ninjaruss." wide>
@@ -40,26 +41,34 @@ const archiveSections = [
       </li>)}
     </ul>
   </section>}
-  {archiveSections.map(({ id, title, notes }) => <section class="writing-section" aria-labelledby={id}>
-    <h2 id={id}>{title}</h2>
-    <ol class="reading-list">
-      {notes.map(entry => <li><a href={`/notes/${entry.slug}`}>
-        {entry.data.publishedAt ? <time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time> : <span class="undated">Undated</span>}
-        <h3>{entry.data.title}</h3>
-      </a></li>)}
-    </ol>
-  </section>)}
+  {archiveSections.length > 0 && <div class:list={['writing-archive', { 'writing-archive--split': archiveSections.length > 1 }]}>
+    {archiveSections.map(({ id, title, notes }) => <section class:list={['writing-section', { 'writing-section--poems': id === 'poems' }]} aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      <ol class="reading-list">
+        {notes.map(entry => <li><a href={`/notes/${entry.slug}`}>
+          {entry.data.publishedAt ? <time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time> : <span class="undated">Undated</span>}
+          <h3>{entry.data.title}</h3>
+        </a></li>)}
+      </ol>
+    </section>)}
+  </div>}
   <nav class="writing-links reading-footer" aria-label="More from Ninjaruss">
     <a href="/now">What I’m up to now →</a>
     <a href="/japanese-journal">Japanese practice journal →</a>
   </nav>
 </ReadingLayout>
 <style>
-  .writing-section + .writing-section { margin-top: var(--space-2xl); }
+  .writing-section + .writing-archive { margin-top: var(--space-2xl); }
+  .writing-archive { display: grid; gap: var(--space-2xl); align-items: start; }
   .writing-section h2 { font: 1.35rem var(--font-display); margin-bottom: var(--space-md); scroll-margin-block-start: var(--space-lg); }
+  .writing-section--poems .reading-list a { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .starter-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-md); padding: 0; margin: 0; list-style: none; }
   .starter-notes a { display: block; height: 100%; padding: var(--space-md); border: 2px solid var(--color-border); background: var(--color-bg-elevated); text-decoration: none; color: var(--color-text); }
   .starter-notes a:hover { border-color: var(--color-gold); }
   .starter-notes h3 { font: 1.1rem/1.45 var(--font-display); margin: 0 0 var(--space-xs); color: var(--color-gold); }
   .starter-notes p { margin: 0; color: var(--color-text-muted); line-height: 1.55; }
+  @media (min-width: 760px) {
+    .writing-archive--split { grid-template-columns: minmax(0, 2.5fr) minmax(12rem, 1fr); }
+    .writing-archive--split .writing-section--poems { border-inline-start: 1px solid var(--color-border); padding-inline-start: var(--space-lg); }
+  }
 </style>
