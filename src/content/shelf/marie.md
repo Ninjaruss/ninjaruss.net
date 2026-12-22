@@ -3,6 +3,7 @@ title: "Marie"
 tags: ["waifu"]
 collections: ["persona"]
 emblem: "/images/media/marie.webp"
+stillEmblem: "/images/media/marie-still.webp"
 content_type: "character"
 isFavorite: true
 shelfNote: "I wrote a poem in her style and made a video essay about her."

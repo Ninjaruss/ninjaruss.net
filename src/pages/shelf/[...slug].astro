@@ -32,13 +32,14 @@ const pageDescription = entry.data.description ?? stripMarkdown(entry.body || ''
   <div class="media-detail">
     <a class="shelf-return" href="/shelf" data-shelf-return>← Back to Shelf</a>
     <div class="media-detail__inner">
-      <div class="media-detail__poster-panel">
+      <picture class="media-detail__poster-panel">
+        {entry.data.stillEmblem && <source media="(prefers-reduced-motion: reduce)" srcset={entry.data.stillEmblem} />}
         <img
           src={entry.data.emblem ?? '/images/emblems/default.svg'}
           alt=""
           class="media-detail__poster-img"
         />
-      </div>
+      </picture>
 
       <div class="media-detail__content">
         <p class="media-detail__type p4g-tab">{entry.data.content_type}</p>
@@ -90,15 +91,17 @@ const pageDescription = entry.data.description ?? stripMarkdown(entry.body || ''
   }
 
   .media-detail__poster-panel {
+    display: block;
     position: sticky;
     top: var(--space-xl);
+    background: var(--color-bg-elevated);
   }
 
   .media-detail__poster-img {
     width: 100%;
-    aspect-ratio: 2/3;
-    object-fit: cover;
-    border-radius: 6px;
+    height: auto;
+    max-height: min(65vh, 460px);
+    object-fit: contain;
     display: block;
     border: 1px solid var(--color-border);
   }
@@ -135,9 +138,7 @@ const pageDescription = entry.data.description ?? stripMarkdown(entry.body || ''
       position: static;
     }
     .media-detail__poster-img {
-      aspect-ratio: 16/9;
-      object-fit: cover;
-      object-position: top;
+      max-height: min(48vh, 380px);
     }
   }
 </style>

@@ -21,6 +21,7 @@ const shelf = defineCollection({
     isFavorite: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     shelfNote: z.string().optional(),
+    stillEmblem: z.string().optional(),
   }),
 });
 

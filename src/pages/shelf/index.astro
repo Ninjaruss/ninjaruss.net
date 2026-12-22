@@ -28,6 +28,7 @@ const shelfItems = sortShelfEntries(allShelf.map(e => ({
   isPeak: e.data.tags.includes('peak'),
   isFavorite: e.data.isFavorite ?? false,
   emblem: e.data.emblem ?? '/images/emblems/default.svg',
+  stillEmblem: e.data.stillEmblem,
   shelfNote: e.data.shelfNote,
   tags: e.data.tags,
   publishedAt: e.data.publishedAt?.toISOString() ?? null,
@@ -66,8 +67,10 @@ const typeCounts = TYPE_ORDER
           <a href={`/shelf/${item.slug}`}
             class:list={['shelf-card', { 'shelf-card--favorite': item.isPeak || item.isFavorite, 'shelf-card--peak': item.isPeak }]}
             data-slug={item.slug}>
-            <img src={item.emblem} alt="" class="shelf-card__img" width="70" height="96"
-              loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+            <span class="shelf-card__art">
+              <img src={item.stillEmblem ?? item.emblem} alt="" class="shelf-card__img"
+                loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+            </span>
             <span class="shelf-card__copy">
               <strong class="shelf-card__title">{item.title}</strong>
               <span class="shelf-card__type">
@@ -94,9 +97,10 @@ const typeCounts = TYPE_ORDER
     tabindex="-1"
   >
     <button class="shelf-panel__close" id="shelf-panel-close" aria-label="Close panel">✕</button>
-    <div class="shelf-panel__poster">
+    <picture class="shelf-panel__poster">
+      <source media="(prefers-reduced-motion: reduce)" id="shelf-panel-still" />
       <img alt="" class="shelf-panel__poster-img" id="shelf-panel-img" />
-    </div>
+    </picture>
     <div class="shelf-panel__content" id="shelf-panel-content"></div>
     <a class="shelf-panel__link" id="shelf-panel-link" href="#">Open standalone page →</a>
   </aside>
@@ -179,11 +183,11 @@ const typeCounts = TYPE_ORDER
   .shelf-card {
     position: relative;
     display: grid;
-    grid-template-columns: 70px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     align-items: center;
     gap: var(--space-sm);
     height: 100%;
-    min-height: 112px;
+    min-height: 128px;
     padding: var(--space-sm);
     border: 1px solid var(--color-border);
     background: var(--color-bg-elevated);
@@ -211,11 +215,20 @@ const typeCounts = TYPE_ORDER
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
+  .shelf-card__art {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 112px;
+  }
   .shelf-card__img {
-    width: 70px;
-    height: 96px;
-    object-fit: contain;
-    background: var(--color-bg-base);
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 112px;
+    outline: 1px solid var(--color-border);
+    outline-offset: -1px;
   }
   .shelf-card__copy {
     display: grid;
@@ -281,17 +294,17 @@ const typeCounts = TYPE_ORDER
   }
 
   .shelf-panel__poster {
+    display: block;
     flex-shrink: 0;
     overflow: hidden;
     background: var(--color-bg-elevated);
   }
   .shelf-panel__poster-img {
     width: 100%;
-    aspect-ratio: 2/3;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
-    max-height: 420px;
-    object-position: top;
+    height: auto;
+    max-height: min(54vh, 420px);
   }
 
   .shelf-panel__content {
@@ -408,6 +421,7 @@ const typeCounts = TYPE_ORDER
     type: string;
     isFavorite: boolean;
     emblem: string;
+    stillEmblem?: string;
     tags: string[];
     publishedAt: string | null;
     updatedAt: string | null;
@@ -489,6 +503,7 @@ const typeCounts = TYPE_ORDER
     const panel    = document.getElementById('shelf-panel') as HTMLElement | null;
     const closeBtn = document.getElementById('shelf-panel-close');
     const panelImg = document.getElementById('shelf-panel-img') as HTMLImageElement | null;
+    const panelStill = document.querySelector<HTMLSourceElement>('#shelf-panel-still');
     const panelContent = document.getElementById('shelf-panel-content') as HTMLElement | null;
     const panelLink = document.getElementById('shelf-panel-link') as HTMLAnchorElement | null;
 
@@ -517,8 +532,9 @@ const typeCounts = TYPE_ORDER
       activeFetch?.abort();
       activeFetch = new AbortController();
 
+      if (entry.stillEmblem && panelStill) panelStill.srcset = entry.stillEmblem;
+      else panelStill?.removeAttribute('srcset');
       panelImg.src = entry.emblem;
-      panelImg.alt = entry.title;
       panelLink.href = `/shelf/${encodeURIComponent(slug)}`;
 
       const dateStr = formatDate(entry.publishedAt, entry.updatedAt);
