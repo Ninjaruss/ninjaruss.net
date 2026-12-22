@@ -5,6 +5,7 @@ collections: ["persona"]
 emblem: "/images/media/marie.webp"
 content_type: "character"
 isFavorite: true
+shelfNote: "I wrote a poem in her style and made a video essay about her."
 ---
 
 It's time to explore why I love the character Marie from Persona 4 Golden so much. If I had to truly express it simply: she's a mirror of my own life. Someone who feels lost and withdrawn due to feeling problems within myself that I don't want to burden others with. It's the vague loneliness within myself and the constant self doubt that appears over and over again.

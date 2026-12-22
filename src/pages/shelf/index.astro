@@ -1,123 +1,85 @@
 ---
 import { getCollection } from 'astro:content';
-import { hasMinimalContent } from '../../utils/content';
-import {
-  wallTier,
-  wallShape,
-  wallClass,
-  wallRotation,
-  sortWall,
-} from '../../utils/shelfWall';
+import { sortShelfEntries } from '../../utils/shelfWall';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NavPill from '../../components/NavPill.astro';
 
 const TYPE_ORDER = ['anime', 'manga', 'character', 'film', 'series', 'music', 'book', 'game', 'other'] as const;
 type ContentType = typeof TYPE_ORDER[number];
 
-const TYPE_LABELS: Record<ContentType, string> = {
-  anime: 'Anime',
-  manga: 'Manga',
-  film: 'Films',
-  series: 'Series',
-  music: 'Music',
-  book: 'Books',
-  game: 'Games',
-  character: 'Characters',
-  other: 'Other',
+const TYPE_LABELS: Record<ContentType, { entry: string; option: string }> = {
+  anime: { entry: 'Anime', option: 'Anime' },
+  manga: { entry: 'Manga', option: 'Manga' },
+  film: { entry: 'Film', option: 'Films' },
+  series: { entry: 'Series', option: 'Series' },
+  music: { entry: 'Music', option: 'Music' },
+  book: { entry: 'Book', option: 'Books' },
+  game: { entry: 'Game', option: 'Games' },
+  character: { entry: 'Character', option: 'Characters' },
+  other: { entry: 'Other', option: 'Other' },
 };
 
 const allShelf = await getCollection('shelf', ({ data }) => !data.draft);
 
-// One flat wall, newest first; size tiers come from wallTier at render time.
-const wallItems = sortWall(
-  allShelf.map(e => ({
-    slug: e.slug,
-    title: e.data.title,
-    type: e.data.content_type,
-    isFavorite: e.data.isFavorite ?? false,
-    hasContent: !hasMinimalContent(e.body ?? ''),
-    date: e.data.updatedAt ?? e.data.publishedAt ?? null,
-    emblem: e.data.emblem ?? '/images/emblems/default.svg',
-  })),
-);
-
-const totalCount = wallItems.length;
-
-// Filter tabs: only types that exist, in TYPE_ORDER, with counts.
-const typeCounts = TYPE_ORDER
-  .map(type => ({ type, count: wallItems.filter(i => i.type === type).length }))
-  .filter(({ count }) => count > 0);
-
-// Serialize all entries for panel JS (unchanged shape from the old page).
-const entryData = allShelf.map(e => ({
+const shelfItems = sortShelfEntries(allShelf.map(e => ({
   slug: e.slug,
   title: e.data.title,
   type: e.data.content_type,
+  isPeak: e.data.tags.includes('peak'),
   isFavorite: e.data.isFavorite ?? false,
   emblem: e.data.emblem ?? '/images/emblems/default.svg',
-  tags: e.data.tags ?? [],
+  shelfNote: e.data.shelfNote,
+  tags: e.data.tags,
   publishedAt: e.data.publishedAt?.toISOString() ?? null,
   updatedAt: e.data.updatedAt?.toISOString() ?? null,
-}));
+})));
+const totalCount = shelfItems.length;
+const typeCounts = TYPE_ORDER
+  .map(type => ({ type, count: shelfItems.filter(item => item.type === type).length }))
+  .filter(({ count }) => count > 0);
 ---
 
 <BaseLayout title="Shelf" description="My thoughts on anime, manga, movies, and more — favorites included.">
-  <div id="entry-data" data-entries={JSON.stringify(entryData)} hidden></div>
+  <div id="entry-data" data-entries={JSON.stringify(shelfItems)} hidden></div>
 
   <div class="shelf-page">
     <header class="shelf-header">
       <div class="shelf-header__main">
-        <span class="p4g-tab">media log</span>
         <h1 class="shelf-header__title"><span class="p4g-heading">Shelf</span></h1>
         <span class="p4g-underline" aria-hidden="true"></span>
       </div>
-      <p class="shelf-header__count">{totalCount} entries</p>
+      <div class="shelf-header__browse">
+        {typeCounts.length > 1 && <label class="shelf-filter" hidden>
+          <span>Browse by type</span>
+          <select id="shelf-type" aria-controls="shelf-grid">
+            <option value="">All types ({totalCount})</option>
+            {typeCounts.map(({ type, count }) => <option value={type}>{TYPE_LABELS[type].option} ({count})</option>)}
+          </select>
+        </label>}
+        <p class="shelf-header__count" role="status" data-shelf-count>{totalCount} entries</p>
+      </div>
     </header>
 
-    {/* Sticky filter bar — the old jump bar's silhouette, now filtering the
-        wall client-side. The hrefs are honest no-JS fallbacks (they reload the
-        unfiltered page); JS intercepts and filters in place. */}
-    <div class="shelf-jumpbar-wrap">
-      <nav class="shelf-jumpbar" aria-label="Filter by type">
-        <a href="/shelf" class="shelf-jumpbar__link is-active" aria-current="page" data-type="">
-          <span class="shelf-jumpbar__label">All · {totalCount}</span>
-        </a>
-        {typeCounts.map(({ type, count }) => (
-          <a href={`/shelf?type=${type}`} class="shelf-jumpbar__link" data-type={type}>
-            <span class="shelf-jumpbar__label">{TYPE_LABELS[type]} · {count}</span>
+    <ul id="shelf-grid" class="shelf-grid" aria-label="Shelf entries">
+      {shelfItems.map((item, i) => (
+        <li data-type={item.type}>
+          <a href={`/shelf/${item.slug}`}
+            class:list={['shelf-card', { 'shelf-card--favorite': item.isPeak || item.isFavorite, 'shelf-card--peak': item.isPeak }]}
+            data-slug={item.slug}>
+            <img src={item.emblem} alt="" class="shelf-card__img" width="70" height="96"
+              loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+            <span class="shelf-card__copy">
+              <strong class="shelf-card__title">{item.title}</strong>
+              <span class="shelf-card__type">
+                {(item.isPeak || item.isFavorite) && <><span class="shelf-card__rank">{item.isPeak ? 'Peak' : 'Favorite'}</span> · </>}
+                {TYPE_LABELS[item.type].entry}
+              </span>
+              {item.shelfNote && <span class="shelf-card__note">{item.shelfNote}</span>}
+            </span>
           </a>
-        ))}
-      </nav>
-    </div>
-
-    <div class="shelf-wall">
-      {wallItems.map((item, i) => (
-        <a
-          href={`/shelf/${item.slug}`}
-          class:list={[
-            'shelf-card',
-            wallClass(wallTier(item), wallShape(item.type)),
-            { 'shelf-card--fav': item.isFavorite },
-          ]}
-          data-slug={item.slug}
-          data-type={item.type}
-          style={`--rot: ${wallRotation(item.slug)}deg; --card-index: ${i}`}
-          aria-label={item.title}
-        >
-          <img
-            src={item.emblem}
-            alt=""
-            class="shelf-card__img"
-            loading={i < 8 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-          <span class="shelf-card__corner" aria-hidden="true"></span>
-          <span class="shelf-card__plate">
-            {item.isFavorite && <span aria-hidden="true">★ </span>}{item.title}
-          </span>
-        </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 
   <!-- Slide-in panel (activated in Task 5) -->
@@ -175,222 +137,95 @@ const entryData = allShelf.map(e => ({
     color: var(--color-text);
     line-height: 1;
   }
-  .shelf-header__count {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-gold);
-    background: var(--color-black);
-    border: var(--border-hairline) solid var(--color-gold-dim);
-    border-radius: var(--radius-pill);
-    padding: var(--space-xs) var(--space-sm);
-    letter-spacing: 0.05em;
-    margin-left: auto;
-  }
-
-  /* ── Sticky Jump-Bar ─────────────────────────────── */
-  .shelf-jumpbar-wrap {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--color-bg-base);
-    border-bottom: 1px solid var(--color-border, #2a2a2a);
-    margin-bottom: var(--space-xl);
-  }
-
-  /* The scrollbar is suppressed, so the faded right edge is the only sign that
-     more filter tabs exist off-screen. It is opaque page background fading in —
-     not a mask on the bar, which made the bar's own background transparent and
-     let the posters scrolling underneath show through. */
-  .shelf-jumpbar-wrap::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 40px;
-    background: linear-gradient(to right, transparent, var(--color-bg-base));
-    pointer-events: none;
-  }
-  /* Dropped once the bar is scrolled through (or when everything already fits) */
-  .shelf-jumpbar-wrap.is-scroll-end::after { display: none; }
-
-  .shelf-jumpbar {
+  .shelf-header__browse {
     display: flex;
-    align-items: stretch;
-    gap: 3px;
-    padding: 8px 4px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-gold-dim) var(--color-bg-base);
-    scroll-snap-type: x proximity;
-  }
-  .shelf-jumpbar::-webkit-scrollbar { height: 6px; }
-  .shelf-jumpbar::-webkit-scrollbar-thumb { background: var(--color-gold-dim); }
-
-  .shelf-jumpbar__link {
-    scroll-snap-align: start;
-    padding: 10px 16px;
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--color-muted);
-    font-family: var(--font-display);
-    font-size: var(--text-floor);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-    text-decoration: none;
-    transform: skewX(var(--skew-accent));
-    transition: color 150ms, background 150ms;
-    min-height: 44px;
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: var(--space-sm) var(--space-md);
+  }
+  .shelf-filter {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+  .shelf-filter[hidden] { display: none; }
+  .shelf-filter select {
+    color-scheme: dark;
+    min-height: 44px;
+    max-width: 100%;
+    padding-inline: var(--space-sm);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .shelf-header__count {
+    color: var(--color-text-muted);
+    font: .8rem var(--font-mono);
   }
 
-  .shelf-jumpbar__label {
-    display: inline-block;
-    transform: skewX(calc(-1 * var(--skew-accent)));
-  }
-
-  .shelf-jumpbar__link:hover,
-  .shelf-jumpbar__link:focus-visible {
-    color: var(--color-gold);
-    border-color: rgba(var(--color-gold-rgb), 0.35);
-  }
-
-  .shelf-jumpbar__link.is-active,
-  .shelf-jumpbar__link[aria-current="page"] {
-    background: var(--color-gold);
-    color: var(--color-black);
-    border-color: var(--color-gold);
-  }
-
-  /* ── The Wall ────────────────────────────────────── */
-  /* Dense-packed collage: fine-grained rows so integer spans approximate each
-     shape (posters 2:3, music 1:1) at minimum track width; object-fit: cover
-     absorbs fluid-track drift. Height of an R-row span = 20R − 10 (10px rows,
-     10px gap). */
-  .shelf-wall {
+  .shelf-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-    grid-auto-rows: 10px;
-    grid-auto-flow: dense;
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
   .shelf-card {
     position: relative;
-    display: block;
-    overflow: hidden;
-    border-radius: var(--radius-sm);
-    color: var(--color-text);
-    cursor: pointer;
-    /* Pinned-by-hand: deterministic per-item rotation set inline as --rot */
-    transform: rotate(var(--rot, 0deg));
-    /* Diamond watermark shows through while a poster loads (or never arrives) */
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23d4b82a' stroke-opacity='0.28'%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Crect x='19' y='19' width='10' height='10' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E")
-        center / 48px 48px no-repeat,
-      var(--color-surface-2);
-    /* backwards, not both: a filling animation outranks :hover/:focus-visible
-       forever and would kill the straighten-and-lift (see .media-card note in
-       CLAUDE.md). backwards still hides the card through its stagger delay. */
-    animation: card-in 400ms var(--animation-easing) backwards;
-    animation-delay: min(calc(var(--card-index, 0) * 40ms), 1200ms);
-    transition: transform var(--animation-fast) var(--animation-easing);
-  }
-
-  /* display:block above beats the hidden attribute — restore it for filtering */
-  .shelf-card[hidden] { display: none; }
-
-  @keyframes card-in {
-    from { opacity: 0; transform: translateY(10px) rotate(var(--rot, 0deg)); }
-    to   { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)); }
-  }
-
-  /* Span table — single source of truth for shapes is wallClass() in
-     src/utils/shelfWall.ts; the numbers live here so media queries can
-     override them. */
-  .shelf-card--poster-small  { grid-column: span 1; grid-row: span 7; }
-  .shelf-card--poster-medium { grid-column: span 2; grid-row: span 14; }
-  .shelf-card--poster-large  { grid-column: span 3; grid-row: span 21; }
-  .shelf-card--square-small  { grid-column: span 1; grid-row: span 5; }
-  .shelf-card--square-medium { grid-column: span 2; grid-row: span 9; }
-  .shelf-card--square-large  { grid-column: span 3; grid-row: span 14; }
-
-  /* Favorites: gold edge + the hard gold shadow. box-shadow (not outline) so
-     the site's gold :focus-visible ring stays distinct. */
-  .shelf-card--fav {
-    box-shadow:
-      0 0 0 2px var(--color-gold),
-      var(--shadow-hard);
-  }
-
-  .shelf-card__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-sm);
     height: 100%;
-    object-fit: cover;
+    min-height: 112px;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
   }
-
-  /* P4G corner-cut reveal — site-wide hover signature */
-  .shelf-card__corner {
+  .shelf-card--favorite {
+    border-inline-start: 3px solid var(--color-gold);
+    background: color-mix(in srgb, var(--color-gold) 5%, var(--color-bg-elevated));
+  }
+  .shelf-card--peak::after {
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 26px;
-    height: 26px;
+    inset: 0 0 auto auto;
+    width: 9px;
+    height: 9px;
     background: var(--color-gold);
-    clip-path: polygon(100% 0, 0 0, 100% 100%);
-    transform: translate(28px, -28px);
-    transition: transform var(--animation-fast) var(--animation-easing);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    content: '';
     pointer-events: none;
-    z-index: 2;
   }
-
-  /* Title plate — hidden at rest (the wall is pure art), slides in on
-     hover/focus. Touch users get titles in the quick-view panel instead. */
-  .shelf-card__plate {
-    position: absolute;
-    left: 0;
-    bottom: 8px;
-    max-width: calc(100% - 12px);
-    padding: 5px 10px;
-    background: #0d0d0d;
-    border-left: 3px solid var(--color-gold);
-    font-family: var(--font-mono);
-    font-size: var(--text-floor);
-    line-height: 1.3;
-    word-break: break-word;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    transform-origin: bottom left;
-    transform: skewX(var(--skew-display)) translateY(6px);
-    opacity: 0;
-    transition:
-      opacity var(--animation-fast) var(--animation-easing),
-      transform var(--animation-fast) var(--animation-easing);
-    pointer-events: none;
-    z-index: 2;
+  .shelf-card:hover { border-color: var(--color-gold); }
+  .shelf-card:focus-visible,
+  .shelf-filter select:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
   }
-  .shelf-card--fav .shelf-card__plate { color: var(--color-gold); }
-
-  .shelf-card:hover,
-  .shelf-card:focus-visible {
-    transform: rotate(0deg) translateY(-3px);
-    z-index: 3;
+  .shelf-card__img {
+    width: 70px;
+    height: 96px;
+    object-fit: contain;
+    background: var(--color-bg-base);
   }
-  .shelf-card:hover .shelf-card__corner,
-  .shelf-card:focus-visible .shelf-card__corner {
-    transform: translate(0, 0);
+  .shelf-card__copy {
+    display: grid;
+    gap: var(--space-2xs);
+    line-height: 1.4;
   }
-  .shelf-card:hover .shelf-card__plate,
-  .shelf-card:focus-visible .shelf-card__plate {
-    opacity: 1;
-    transform: skewX(var(--skew-display)) translateY(0);
-  }
+  .shelf-card__title { font-size: .95rem; }
+  .shelf-card__type { color: var(--color-text-muted); font-size: .8rem; }
+  .shelf-card__rank { color: var(--color-gold); }
+  .shelf-card__note { font-size: .85rem; }
 
   /* ── Slide-In Panel ──────────────────────────────── */
   .shelf-backdrop {
@@ -559,27 +394,7 @@ const entryData = allShelf.map(e => ({
     }
   }
 
-  /* The row spans above are deliberately NOT overridden here. Tracks are `1fr`,
-     so they stretch past their minimum (~76px in practice at these widths, not
-     72px), and the narrower gap shortens each row span by the same proportion —
-     the two cancel, leaving the desktop spans correct. An earlier override tuned
-     to a literal 72px track made squares read 0.87 and posters 1.34. */
-  @media (max-width: 768px) {
-    .shelf-wall {
-      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-      gap: 8px;
-    }
-
-    .shelf-header__count { margin-left: 0; width: 100%; }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .shelf-card { animation: none; transition: none; }
-    /* Rotation is a static pose, not motion — it stays. Hover pop doesn't. */
-    .shelf-card:hover,
-    .shelf-card:focus-visible { transform: rotate(var(--rot, 0deg)); }
-    .shelf-card__corner,
-    .shelf-card__plate { transition: none; }
     .shelf-panel { transition: none; }
   }
 </style>
@@ -622,72 +437,41 @@ const entryData = allShelf.map(e => ({
     return pubStr;
   }
 
-  function initFilter() {
-    const jumpbar = document.querySelector<HTMLElement>('.shelf-jumpbar');
-    const wall = document.querySelector<HTMLElement>('.shelf-wall');
-    if (!jumpbar || !wall) return;
+  function initFilter(signal: AbortSignal) {
+    const select = document.querySelector<HTMLSelectElement>('#shelf-type');
+    const count = document.querySelector<HTMLElement>('[data-shelf-count]');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('#shelf-grid > li'));
+    if (!select || !count) return;
 
-    // Right-edge fade: on while there is more bar to scroll to (kept from the
-    // old jump bar — the fade is painted by the non-scrolling wrapper).
-    const jumpbarWrap = jumpbar.parentElement;
-    const updateEdgeFade = () => {
-      const atEnd = jumpbar.scrollLeft + jumpbar.clientWidth >= jumpbar.scrollWidth - 1;
-      jumpbarWrap?.classList.toggle('is-scroll-end', atEnd);
-    };
-    updateEdgeFade();
-    jumpbar.addEventListener('scroll', updateEdgeFade, { passive: true, signal: pageCleanup!.signal });
-    window.addEventListener('resize', updateEdgeFade, { signal: pageCleanup!.signal });
-
-    const links = Array.from(jumpbar.querySelectorAll<HTMLAnchorElement>('.shelf-jumpbar__link'));
-    const items = Array.from(wall.querySelectorAll<HTMLAnchorElement>('.shelf-card'));
-    const presentTypes = new Set(items.map(i => i.dataset.type ?? ''));
+    const presentTypes = new Set(items.map(item => item.dataset.type ?? ''));
 
     function applyFilter(type: string) {
-      links.forEach(link => {
-        const active = (link.dataset.type ?? '') === type;
-        link.classList.toggle('is-active', active);
-        // "page", or absent — never aria-current="false"
-        if (active) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      });
-
-      let visIndex = 0;
-      items.forEach(item => {
-        const show = !type || item.dataset.type === type;
-        item.toggleAttribute('hidden', !show);
-        if (show) {
-          // Re-stagger visible items and restart the entrance animation
-          // (site convention: filtering resets stagger animations).
-          item.style.setProperty('--card-index', String(visIndex++));
-          item.style.animation = 'none';
-          void item.offsetWidth;
-          item.style.animation = '';
-        }
-      });
+      let visible = 0;
+      for (const item of items) {
+        item.hidden = Boolean(type) && item.dataset.type !== type;
+        if (!item.hidden) visible++;
+      }
+      count!.textContent = visible === 1 ? '1 entry' : `${visible} entries`;
     }
 
-    jumpbar.addEventListener('click', e => {
-      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('.shelf-jumpbar__link');
-      if (!link) return;
-      // Real links — let the browser handle modified clicks (new tab/window).
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      const type = link.dataset.type ?? '';
-      applyFilter(type);
-      history.replaceState(null, '', type ? `/shelf?type=${type}` : '/shelf');
-    }, { signal: pageCleanup!.signal });
-
-    // Initial state: ?type= param, or a legacy #section-<type> deep link.
-    // Unknown values (absent from the wall) fall back to All.
-    const { type: initial, rewrite } = resolveInitialFilter(
-      location.search,
-      location.hash,
-      presentTypes,
-    );
-    if (rewrite) {
-      applyFilter(initial);
-      history.replaceState(null, '', initial ? `/shelf?type=${initial}` : '/shelf');
+    function writeFilter(type: string) {
+      const url = new URL(location.href);
+      if (type) url.searchParams.set('type', type);
+      else url.searchParams.delete('type');
+      url.hash = '';
+      history.replaceState(history.state, '', url);
     }
+
+    const { type, rewrite } = resolveInitialFilter(location.search, location.hash, presentTypes);
+    select.value = type;
+    applyFilter(type);
+    if (rewrite) writeFilter(type);
+    select.closest('label')?.removeAttribute('hidden');
+
+    select.addEventListener('change', () => {
+      applyFilter(select.value);
+      writeFilter(select.value);
+    }, { signal });
   }
 
   function initShelfPage() {
@@ -851,7 +635,6 @@ const entryData = allShelf.map(e => ({
         // Modified clicks belong to the browser: ⌘/Ctrl-click opens the real
         // detail route in a new tab. This is the only way to reach an entry from
         // the wall, so swallowing it removed the standard gesture entirely.
-        // Same guard the filter bar uses further down this file.
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         try {
           sessionStorage.setItem('shelf-return', JSON.stringify({ url: location.pathname + location.search + location.hash, scrollY: window.scrollY, slug }));
@@ -932,7 +715,7 @@ const entryData = allShelf.map(e => ({
       openPanel(initialOpen);
     }
 
-    initFilter();
+    initFilter(pageCleanup.signal);
     try {
       const saved = JSON.parse(sessionStorage.getItem('shelf-return') ?? 'null');
       const restoring = sessionStorage.getItem('shelf-restore') === 'true';

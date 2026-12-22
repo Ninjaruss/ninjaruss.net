@@ -6,6 +6,7 @@ emblem: "/images/media/persona-4-golden.webp"
 content_type: "game"
 publishedAt: 2026-03-03
 isFavorite: true
+shelfNote: "I got to explore friendships without the pressure I felt growing up."
 ---
 ## Where do I even begin describing the feeling I got playing this game?
 I'm reflecting on what made Persona 4 Golden special to me and I am realizing how perfect it's Steam release came for me. It was released during the Summer of 2020, which was a key year for the funny COVID virus to throw a wrench into my last few semesters in university. Not only that, it was my first real experience into the modern franchise as my only previous experience was my unfinished playthrough of Revelations Persona back when I had a PS1. Whatever the case, the biggest thing that made this game special to me was my relative lack of social life. I have friends, but I've usually been more generally distant due to focusing on my own things and not making a big habit of finding social events.

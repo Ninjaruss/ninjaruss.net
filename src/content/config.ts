@@ -20,6 +20,7 @@ const shelf = defineCollection({
     content_type: z.enum(['anime', 'manga', 'film', 'series', 'music', 'book', 'game', 'character', 'other']),
     isFavorite: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
+    shelfNote: z.string().optional(),
   }),
 });
 
