@@ -74,8 +74,8 @@ const typeCounts = TYPE_ORDER
             <span class="shelf-card__copy">
               <strong class="shelf-card__title">{item.title}</strong>
               <span class="shelf-card__type">
-                {(item.isPeak || item.isFavorite) && <><span class="shelf-card__rank">{item.isPeak ? 'Peak' : 'Favorite'}</span> · </>}
-                {TYPE_LABELS[item.type].entry}
+                {(item.isPeak || item.isFavorite) && <span class="shelf-card__rank">{item.isPeak ? 'Peak' : 'Favorite'}</span>}
+                <span>{TYPE_LABELS[item.type].entry}</span>
               </span>
               {item.shelfNote && <span class="shelf-card__note">{item.shelfNote}</span>}
             </span>
@@ -183,9 +183,9 @@ const typeCounts = TYPE_ORDER
   .shelf-card {
     position: relative;
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-sm);
+    grid-template-columns: clamp(80px, 35%, 108px) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-md);
     height: 100%;
     min-height: 128px;
     padding: var(--space-sm);
@@ -210,6 +210,8 @@ const typeCounts = TYPE_ORDER
     pointer-events: none;
   }
   .shelf-card:hover { border-color: var(--color-gold); }
+  .shelf-card:hover .shelf-card__title,
+  .shelf-card:focus-visible .shelf-card__title { text-decoration: underline; text-underline-offset: .2em; }
   .shelf-card:focus-visible,
   .shelf-filter select:focus-visible {
     outline: 2px solid var(--color-gold);
@@ -218,27 +220,41 @@ const typeCounts = TYPE_ORDER
   .shelf-card__art {
     display: grid;
     place-items: center;
-    width: 88px;
-    height: 112px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 4px;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-deep);
   }
   .shelf-card__img {
     display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 112px;
-    outline: 1px solid var(--color-border);
-    outline-offset: -1px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
   }
   .shelf-card__copy {
     display: grid;
-    gap: var(--space-2xs);
+    gap: var(--space-xs);
+    padding-block: 2px;
     line-height: 1.4;
   }
-  .shelf-card__title { font-size: .95rem; }
-  .shelf-card__type { color: var(--color-text-muted); font-size: .8rem; }
-  .shelf-card__rank { color: var(--color-gold); }
-  .shelf-card__note { font-size: .85rem; }
+  .shelf-card__title { font-size: .95rem; line-height: 1.3; }
+  .shelf-card__type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-xs);
+    color: var(--color-text-muted);
+    font-size: .8rem;
+  }
+  .shelf-card__rank {
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold-dim);
+    padding: 1px 4px;
+    font: .7rem/1.3 var(--font-mono);
+  }
+  .shelf-card__note { color: var(--color-text-muted); font-size: .85rem; }
 
   /* ── Slide-In Panel ──────────────────────────────── */
   .shelf-backdrop {
