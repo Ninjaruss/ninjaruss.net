@@ -22,6 +22,11 @@ const shelf = defineCollection({
     tags: z.array(z.string()).default([]),
     shelfNote: z.string().optional(),
     stillEmblem: z.string().optional(),
+    shelfCrop: z.object({
+      x: z.number().min(0).max(100).optional(),
+      y: z.number().min(0).max(100).optional(),
+      shape: z.enum(['square', 'wide']).optional(),
+    }).optional(),
   }),
 });
 

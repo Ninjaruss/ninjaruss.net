@@ -29,6 +29,7 @@ const shelfItems = sortShelfEntries(allShelf.map(e => ({
   isFavorite: e.data.isFavorite ?? false,
   emblem: e.data.emblem ?? '/images/emblems/default.svg',
   stillEmblem: e.data.stillEmblem,
+  crop: e.data.shelfCrop,
   shelfNote: e.data.shelfNote,
   tags: e.data.tags,
   publishedAt: e.data.publishedAt?.toISOString() ?? null,
@@ -67,8 +68,9 @@ const typeCounts = TYPE_ORDER
           <a href={`/shelf/${item.slug}`}
             class:list={['shelf-card', { 'shelf-card--favorite': item.isPeak || item.isFavorite, 'shelf-card--peak': item.isPeak }]}
             data-slug={item.slug}>
-            <span class="shelf-card__art">
+            <span class="shelf-card__art" data-shape={item.crop?.shape}>
               <img src={item.stillEmblem ?? item.emblem} alt="" class="shelf-card__img"
+                style={item.crop && `object-position: ${item.crop.x ?? 50}% ${item.crop.y ?? 50}%`}
                 loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
             </span>
             <span class="shelf-card__copy">
@@ -218,20 +220,19 @@ const typeCounts = TYPE_ORDER
     outline-offset: 2px;
   }
   .shelf-card__art {
-    display: grid;
-    place-items: center;
-    width: 100%;
+    min-width: 0;
     aspect-ratio: 4 / 5;
-    padding: 4px;
+    overflow: hidden;
     border: 1px solid var(--color-border);
     background: var(--color-bg-deep);
   }
+  .shelf-card__art[data-shape='square'] { aspect-ratio: 1; }
+  .shelf-card__art[data-shape='wide'] { aspect-ratio: 16 / 10; }
   .shelf-card__img {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 0;
-    object-fit: contain;
+    object-fit: cover;
   }
   .shelf-card__copy {
     display: grid;

@@ -3,6 +3,7 @@ title: "Journal with Witch"
 emblem: "/images/media/journal-with-witch.webp"
 content_type: "anime"
 isFavorite: false
+shelfCrop: { y: 37 }
 ---
 
 Why am I tearing up? 

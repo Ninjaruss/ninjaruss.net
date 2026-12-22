@@ -7,6 +7,7 @@ content_type: "music"
 isFavorite: true
 shelfNote: "I’ve played it more than anything else on my playlist."
 publishedAt: 2026-02-03
+shelfCrop: { y: 30 }
 ---
 I'm going to be honest, there really isn't a singular thing that I can point to that describes why this is my favorite song of all time so far. Most who know me would guess the opening for Tengen Toppa Gurren Lagann - Sorairo Days would be my number one. Yet, I still listen to this song more often than any song I have on my playlist. It's not even for an anime that I really like as it's the first ending theme for Fire Force. 
 
