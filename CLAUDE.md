@@ -687,7 +687,7 @@ exclusively on `/traces`.
 ## Now and Commitments
 
 `/now` renders the latest dated entry from `src/content/now/` and links to
-its archive and to `/now/commitments`. Edit `src/data/commitments.md` when
+its archive and to `/now/commitments`. Edit `src/content/now/_commitments.md` when
 a milestone, agreement, or invitation changes. It uses the shared reading
 layout and sits outside the dated Now archive and Writing collection.
 

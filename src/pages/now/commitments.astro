@@ -1,23 +1,31 @@
 ---
+import { marked } from 'marked';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
-import { frontmatter } from '../../data/commitments.md';
+import commitments from '../../content/now/_commitments.md?raw';
 import { STAT_COLORS, type StatName } from '../../utils/sessions';
 
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  emblems: StatName[];
-  purpose: string;
-  next: string;
-  together: string;
-  commitment?: string;
-  link?: { label: string; href: string };
-  featured?: { label: string; href: string };
-  update?: { date: string; text: string };
+const sections: { id: string; title: string; markdown: string }[] = [];
+for (const token of marked.lexer(commitments)) {
+  if (token.type === 'heading' && token.depth === 2) {
+    const heading = token.text.match(/^(.+) \{#([a-z0-9-]+)\}$/);
+    if (!heading) throw new Error(`Commitments heading needs an ID: ${token.text}`);
+    const [, title, id] = heading;
+    sections.push({ id, title, markdown: '' });
+  } else if (sections.length > 0) {
+    sections[sections.length - 1].markdown += token.raw;
+  }
 }
 
-const projects: Project[] = frontmatter.projects;
+const projects = await Promise.all(sections.map(async ({ id, title, markdown }) => {
+  const emblemLine = markdown.match(/^Emblems: *(.+)$/m);
+  const emblems = (emblemLine?.[1] ?? '').split(',').map(name => name.trim());
+  if (!emblemLine || !emblems.every(name => Object.hasOwn(STAT_COLORS, name))) {
+    throw new Error(`Commitments project "${title}" needs valid emblem names`);
+  }
+  const body = markdown.replace(emblemLine[0], '').trim();
+  return { id, title, emblems: emblems as StatName[], html: await marked.parse(body) };
+}));
+
 const meanings: Record<StatName, string> = {
   Determination: 'The will to continue',
   Insight: 'Seeing through the noise',
@@ -45,7 +53,7 @@ const meanings: Record<StatName, string> = {
     </div>
 
     <div class="project-panels">
-      {projects.map(({ id, title, description, emblems, purpose, next, together, commitment, link, featured, update }) => (
+      {projects.map(({ id, title, emblems, html }) => (
         <section class="project-panel" id={id} aria-labelledby={`title-${id}`}>
           <ul class="project-emblems" aria-label="Project emblems" style={`--emblem-count: ${emblems.length}`}>
             {emblems.map(emblem => (
@@ -61,18 +69,7 @@ const meanings: Record<StatName, string> = {
             ))}
           </ul>
           <h2 id={`title-${id}`}>{title}</h2>
-          <p class="project-description">{description}</p>
-          <p class="project-purpose">{purpose}</p>
-          <dl>
-            <div><dt>Possible next step</dt><dd>{next}</dd></div>
-            {commitment && <div><dt>Commitment</dt><dd>{commitment}</dd></div>}
-            <div><dt>Together</dt><dd>{together}</dd></div>
-          </dl>
-          {(link || featured) && <div class="writing-links">
-            {featured && <a href={featured.href}>{featured.label}</a>}
-            {link && <a href={link.href}>{link.label}</a>}
-          </div>}
-          {update && <p class="project-update"><time datetime={update.date}>{update.date}</time> · {update.text}</p>}
+          <div class="project-copy" set:html={html} />
         </section>
       ))}
     </div>
@@ -248,14 +245,20 @@ const meanings: Record<StatName, string> = {
     margin: 0 0 var(--space-xs);
   }
 
-  .project-purpose { max-width: 58ch; margin: 0; }
-  .project-description, .project-update { color: var(--color-text-muted); font-size: 0.9rem; }
-  .project-description { margin: 0 0 var(--space-sm); }
-  .project-update { border-top: 1px solid var(--color-border); padding-top: var(--space-sm); }
-  .project-panel dl { display: grid; gap: var(--space-xs); margin: var(--space-md) 0 var(--space-xs); }
-  .project-panel dt { font-size: 0.8rem; font-weight: 700; color: var(--color-text-muted); }
-  .project-panel dd { margin: 0; }
-  .project-panel .writing-links { gap: 0 var(--space-md); }
+  .project-copy { max-width: 58ch; }
+  .project-copy :global(p) { margin: 0 0 var(--space-sm); }
+  .project-copy :global(p:first-child em) {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-style: normal;
+  }
+  .project-copy :global(h3) {
+    margin: var(--space-sm) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .project-copy :global(p:last-child) { margin-bottom: 0; }
 
   @media (max-width: 670px) {
     commitment-menu { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
