@@ -27,3 +27,5 @@ And meandered on, looking back
 それでも、あの二つの花がもう少し近づけたらいいな  
 
 ---
+
+*Written based on my trips to Dazaifu and Kumamoto.*
